@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 내 일정" />
+    <title>LH 청약플러스 · 내 일정</title>
+    <link rel="stylesheet" href="./css/ui.css" />
+    <script src="./js/screen-registry.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body data-page="schedule" data-view="">
+    <div id="app">
+      <div class="app">
+        <div class="statusbar" aria-hidden="true">
+          <span>9:41</span><span>◢ ▰ ▰</span>
+        </div>
+        <header class="header">
+          <a href="index.html" class="back" aria-label="이전 화면">‹</a>
+          <h1>내 일정</h1>
+        </header>
+        <main class="content">
+          <section class="hero">
+            <h3 style="margin-bottom: 5px">잊지 않도록, 내 일정 알림</h3>
+            <p>2026년 9월 · 다가오는 일정을 확인해 보세요.</p>
+          </section>
+          <div class="calendar-head">
+            <strong>2026년 9월</strong>
+            <div>
+              <button data-action="prev-week" aria-label="이전 주">‹</button
+              ><button data-action="next-week" aria-label="다음 주">›</button>
+            </div>
+          </div>
+          <div class="calendar">
+            <span>일</span><span>월</span><span>화</span><span>수</span
+            ><span>목</span><span>금</span><span>토</span
+            ><button class="" data-day="13">13<small>·</small></button
+            ><button class="" data-day="14">14<small>·</small></button
+            ><button class="" data-day="15">15<small>·</small></button
+            ><button class="" data-day="16">16<small>·</small></button
+            ><button class="" data-day="17">17<small>·</small></button
+            ><button class="active" data-day="18">18<small>오늘</small></button
+            ><button class="" data-day="19">19<small>·</small></button>
+          </div>
+          <h3 id="selected-day">9월 18일 일정</h3>
+          <div id="day-tasks">
+            <div class="task">
+              <span class="check done" aria-hidden="true">✓</span>
+              <div>
+                <strong>가족 서명 확인</strong>
+                <p>수원시 청년 매입임대</p>
+              </div>
+            </div>
+            <div class="task">
+              <span class="check" aria-hidden="true"></span>
+              <div>
+                <strong>주민등록등본 준비</strong>
+                <p>발급해서 미리 준비해 두세요</p>
+              </div>
+            </div>
+          </div>
+          <section class="panel warning">
+            <span class="eyebrow orange">놓치지 마세요</span>
+            <h3>수원시 청년 매입임대<br />서류 제출을 준비해요</h3>
+            <a class="btn secondary" href="notice-detail.html">공고 확인하기</a
+            ><a class="btn secondary" href="document-checklist.html"
+              >준비할 서류 보기</a
+            >
+          </section>
+        </main>
+        <footer class="footer">
+          <div class="footer-top">
+            <img
+              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+            /><img
+              src="./images/footer-icon/한국토지주택공사.png"
+              alt="한국토지주택공사"
+            />
+          </div>
+          <p>
+            52852 경상남도 진주시 충의로 19 (충무공동) ·
+            <button data-action="privacy">개인정보 처리방침</button
+            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+          </p>
+        </footer>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html"
+            ><img src="./images/footer-icon/home.svg" alt="" /><span
+              >홈</span
+            ></a
+          ><a href="custom-list.html"
+            ><img src="./images/footer-icon/note.svg" alt="" /><span
+              >맞춤공고</span
+            ></a
+          ><a href="schedule.html" class="active" aria-current="page"
+            ><img src="./images/footer-icon/calinder.svg" alt="" /><span
+              >내 일정</span
+            ></a
+          ><a href="estate-map.html"
+            ><img src="./images/footer-icon/map.svg" alt="" /><span
+              >부동산 맵</span
+            ></a
+          ><a href="mypage.html"
+            ><img src="./images/footer-icon/people.svg" alt="" /><span
+              >MY</span
+            ></a
+          >
+        </nav>
+        <div id="modal-root"></div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
+</html>

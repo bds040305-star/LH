@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 가족 서명을 받은 서류" />
+    <title>LH 청약플러스 · 가족 서명을 받은 서류</title>
+    <link rel="stylesheet" href="./css/ui.css" />
+    <script src="./js/screen-registry.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body data-page="document-checklist" data-view="signed">
+    <div id="app">
+      <div class="app">
+        <div class="statusbar" aria-hidden="true">
+          <span>9:41</span><span>◢ ▰ ▰</span>
+        </div>
+        <header class="header">
+          <a href="notice-detail.html" class="back" aria-label="이전 화면">‹</a>
+          <h1>서류 준비</h1>
+        </header>
+        <main class="content">
+          <span class="eyebrow">준비 중인 공고</span>
+          <h2>수원시 청년 매입임대<br />예비입주자 모집</h2>
+          <div class="progress"><i style="width: 80%"></i></div>
+          <p class="progress-label">4 / 5 준비 완료</p>
+          <div class="doc-list">
+            <div class="doc-item">
+              <span class="check done" aria-hidden="true">✓</span>
+              <div>
+                <strong>주민등록등본</strong
+                ><small class="done-text">준비 완료</small>
+              </div>
+            </div>
+            <div class="doc-item">
+              <span class="check done" aria-hidden="true">✓</span>
+              <div>
+                <strong>가족관계증명서</strong
+                ><small class="done-text">준비 완료</small>
+              </div>
+            </div>
+            <div class="doc-item">
+              <span class="check done" aria-hidden="true">✓</span>
+              <div>
+                <strong>소득 증빙 서류</strong
+                ><small class="done-text">준비 완료</small>
+              </div>
+            </div>
+          </div>
+          <div class="doc-item">
+            <span class="check done" aria-hidden="true">✓</span>
+            <div>
+              <strong>개인정보 수집·이용 동의서</strong
+              ><small class="done-text">가족 서명 완료</small>
+            </div>
+          </div>
+          <div class="signature-preview">
+            <svg viewBox="0 0 200 90" aria-label="서명 예시" role="img">
+              <path
+                d="M65 20C26 1 28 62 66 62C103 62 98 15 79 36C55 61 105 87 125 40C113 75 148 74 154 53C159 62 174 64 181 56"
+                fill="none"
+                stroke="#616970"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </div>
+          <a class="btn secondary" href="signature-complete.html"
+            >가족 서명 다시 확인하기</a
+          ><label class="doc-item"
+            ><span class="check"
+              ><input
+                type="checkbox"
+                id="bank-copy"
+                aria-label="통장 사본 준비 완료" /></span
+            ><span
+              ><strong>통장 사본</strong><small>준비 전</small></span
+            ></label
+          ><button type="button" class="btn" data-action="remaining">
+            남은 서류 확인하기
+          </button>
+          <p class="hint">
+            서명을 받았어요. 나머지 서류도 준비하면 신청을 진행할 수 있어요.
+          </p>
+          <button class="text-link" data-action="reset-demo">
+            시연 처음부터 ↺
+          </button>
+        </main>
+        <footer class="footer">
+          <div class="footer-top">
+            <img
+              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+            /><img
+              src="./images/footer-icon/한국토지주택공사.png"
+              alt="한국토지주택공사"
+            />
+          </div>
+          <p>
+            52852 경상남도 진주시 충의로 19 (충무공동) ·
+            <button data-action="privacy">개인정보 처리방침</button
+            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+          </p>
+        </footer>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html"
+            ><img src="./images/footer-icon/home.svg" alt="" /><span
+              >홈</span
+            ></a
+          ><a href="custom-list.html" class="active" aria-current="page"
+            ><img src="./images/footer-icon/note.svg" alt="" /><span
+              >맞춤공고</span
+            ></a
+          ><a href="schedule.html"
+            ><img src="./images/footer-icon/calinder.svg" alt="" /><span
+              >내 일정</span
+            ></a
+          ><a href="estate-map.html"
+            ><img src="./images/footer-icon/map.svg" alt="" /><span
+              >부동산 맵</span
+            ></a
+          ><a href="mypage.html"
+            ><img src="./images/footer-icon/people.svg" alt="" /><span
+              >MY</span
+            ></a
+          >
+        </nav>
+        <div id="modal-root"></div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 직접 서명 · 입력 전" />
+    <title>LH 청약플러스 · 직접 서명 · 입력 전</title>
+    <link rel="stylesheet" href="./css/ui.css" />
+    <script src="./js/screen-registry.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body data-page="signature-request" data-view="empty">
+    <div id="app">
+      <div class="app">
+        <div class="statusbar" aria-hidden="true">
+          <span>9:41</span><span>◢ ▰ ▰</span>
+        </div>
+        <header class="header">
+          <a href="signature-request.html" class="back" aria-label="이전 화면"
+            >‹</a
+          >
+          <h1>서명하기</h1>
+        </header>
+        <main class="content">
+          <span class="eyebrow">가족 서명 · 2/2</span>
+          <section class="hero">
+            <h3 style="margin: 0">아래 칸에 손가락으로 서명해 주세요</h3>
+          </section>
+          <div class="canvas-wrap">
+            <div class="canvas-box">
+              <canvas
+                id="signature-canvas"
+                aria-label="서명 입력 영역"
+                tabindex="0"
+                width="346"
+                height="180"
+              ></canvas
+              ><span class="canvas-placeholder">여기에 서명해 주세요</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn secondary"
+            data-action="clear-signature"
+          >
+            다시 쓰기
+          </button>
+          <section class="section">
+            <h3>서명 미리보기</h3>
+            <small>개인정보 수집·이용 동의서 · 가족</small>
+            <div class="signature-preview" id="live-preview">
+              <small>서명하면 여기에 표시돼요</small>
+            </div>
+            <button
+              type="button"
+              class="btn"
+              data-action="complete-signature"
+              disabled=""
+            >
+              서명 완료
+            </button>
+            <p class="feedback" id="signature-feedback" role="status"></p>
+            <small>서명을 완료하면 신청자에게 전달됩니다.</small>
+          </section>
+        </main>
+        <footer class="footer">
+          <div class="footer-top">
+            <img
+              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+            /><img
+              src="./images/footer-icon/한국토지주택공사.png"
+              alt="한국토지주택공사"
+            />
+          </div>
+          <p>
+            52852 경상남도 진주시 충의로 19 (충무공동) ·
+            <button data-action="privacy">개인정보 처리방침</button
+            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+          </p>
+        </footer>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html"
+            ><img src="./images/footer-icon/home.svg" alt="" /><span
+              >홈</span
+            ></a
+          ><a href="custom-list.html" class="active" aria-current="page"
+            ><img src="./images/footer-icon/note.svg" alt="" /><span
+              >맞춤공고</span
+            ></a
+          ><a href="schedule.html"
+            ><img src="./images/footer-icon/calinder.svg" alt="" /><span
+              >내 일정</span
+            ></a
+          ><a href="estate-map.html"
+            ><img src="./images/footer-icon/map.svg" alt="" /><span
+              >부동산 맵</span
+            ></a
+          ><a href="mypage.html"
+            ><img src="./images/footer-icon/people.svg" alt="" /><span
+              >MY</span
+            ></a
+          >
+        </nav>
+        <div id="modal-root"></div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
+</html>
