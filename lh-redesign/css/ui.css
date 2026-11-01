@@ -83,19 +83,6 @@ select:focus-visible {
   flex-direction: column;
   padding-bottom: 80px;
 }
-.statusbar {
-  height: 29px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 23px;
-  font-size: 11px;
-  font-weight: 700;
-}
-.statusbar span:last-child {
-  font-size: 10px;
-  letter-spacing: 1px;
-}
 .header {
   height: var(--header-height);
   display: flex;
@@ -532,7 +519,7 @@ small,
   font-size: 13px;
 }
 .bullet:before {
-  content: "▤";
+  content: "";
   color: var(--green);
   font-size: 18px;
   flex-shrink: 0;
@@ -857,7 +844,7 @@ small,
   text-align: left;
 }
 .region-option:before {
-  content: "♧";
+  content: "";
   font-size: 21px;
   color: var(--blue);
 }
@@ -1238,4 +1225,163 @@ small,
 }
 .map:before {
   display: none;
+}
+
+/* Figma exports are used as delivered: no filters, opacity changes or redrawing. */
+.nav img,
+.nav a.active img {
+  width: 24px;
+  height: 24px;
+  filter: none;
+  opacity: 1;
+}
+.check,
+.check.done {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  flex: 0 0 24px;
+  padding: 0;
+}
+.check img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.check:has(input) {
+  background: url("../images/figma/checkbox-empty.png") center/24px 24px
+    no-repeat;
+}
+.check:has(input:checked) {
+  background-image: url("../images/figma/checkbox-checked.png");
+}
+.check input {
+  position: absolute;
+  inset: 0;
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.check:has(input:focus-visible) {
+  outline: 3px solid #66a9e4;
+  outline-offset: 3px;
+}
+.consent {
+  position: relative;
+  align-items: flex-start;
+}
+.consent input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.consent img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+.consent:has(input:focus-visible) img {
+  outline: 3px solid #66a9e4;
+  outline-offset: 3px;
+}
+.guide-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bookmark img,
+.bookmark-control img,
+.interest-icon img {
+  width: 14px;
+  height: 20px;
+  display: block;
+}
+.bookmark-control {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+}
+.bookmark {
+  min-width: 32px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+}
+.avatar img {
+  width: 24px;
+  height: 24px;
+}
+.close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+}
+.close img {
+  width: 24px;
+  height: 24px;
+}
+.region-option:before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  background: url("../images/figma/pin.png") center/contain no-repeat;
+}
+.bullet:before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  background: url("../images/figma/file.png") center/contain no-repeat;
+}
+.bullet.with-icon:before {
+  display: none;
+}
+.bullet.with-icon > img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+.map button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.map button img {
+  width: 24px;
+  height: 24px;
+}
+
+.step-list li {
+  padding-left: 34px;
+}
+.step-list li:before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: url("../images/figma/checkbox-checked.png") center/contain
+    no-repeat;
 }

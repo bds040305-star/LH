@@ -14,6 +14,6 @@ test_13_style_guide_and_local_font (test_browser.BrowserTests.test_13_style_guid
 test_14_map_region_returns_to_map_and_notice_is_preserved (test_browser.BrowserTests.test_14_map_region_returns_to_map_and_notice_is_preserved) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 62.954s
+Ran 14 tests in 63.354s
 
 OK

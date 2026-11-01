@@ -62,6 +62,8 @@ class BrowserTests(unittest.TestCase):
             with self.subTest(page=path.name):
                 self.go(path.name)
                 self.assertTrue(self.page.locator('main').is_visible())
+                self.assertEqual(self.page.locator('.statusbar').count(),0)
+                self.assertNotIn('9:41',self.page.locator('body').inner_text())
                 self.assertEqual(self.page.locator('.nav a').count(), 5)
                 self.assertFalse(self.page.evaluate('document.documentElement.scrollWidth > innerWidth'))
                 self.assertTrue(self.page.locator('img').evaluate_all('(imgs)=>imgs.every(i=>i.complete && i.naturalWidth>0)'))
@@ -87,6 +89,7 @@ class BrowserTests(unittest.TestCase):
     def test_03_bookmarks_and_filters(self):
         self.go('custom-list.html')
         self.page.locator('[data-bookmark="0"]').click()
+        self.assertTrue(self.page.locator('[data-bookmark="0"] img').get_attribute('src').endswith('bookmark-saved.svg'))
         self.page.locator('[data-list-filter="2"]').click()
         self.assertEqual(self.page.locator('.notice').count(),1)
         self.page.reload(wait_until='networkidle')
@@ -223,6 +226,8 @@ class BrowserTests(unittest.TestCase):
             with self.subTest(screen=i,url=url):
                 self.go(url+('&' if '?' in url else '?')+'gallery=1')
                 self.assertTrue(self.page.locator('main').is_visible())
+                self.assertEqual(self.page.locator('.statusbar').count(),0)
+                self.assertNotIn('9:41',self.page.locator('body').inner_text())
                 self.assertFalse(self.page.evaluate('document.documentElement.scrollWidth > innerWidth'))
                 self.page.evaluate('document.fonts.ready')
                 if folder:self.page.screenshot(path=str(Path(folder)/f'{i:02}.png'),full_page=True)
@@ -265,6 +270,12 @@ class BrowserTests(unittest.TestCase):
         self.go('index.html')
         self.assertEqual(self.page.locator('.btn').first.evaluate('(el)=>getComputedStyle(el).backgroundColor'),'rgb(0, 102, 179)')
         self.assertEqual(self.page.locator('.nav').evaluate('(el)=>el.getBoundingClientRect().height'),80)
+        self.assertTrue(self.page.locator('.nav img').evaluate_all('(images)=>images.every(i=>i.src.includes("/images/figma/nav-") && getComputedStyle(i).filter==="none" && getComputedStyle(i).opacity==="1")'))
+        import hashlib
+        sources=json.loads((ROOT/'images/figma/sources.json').read_text())
+        self.assertEqual(len(sources),14)
+        for source in sources:
+            self.assertEqual(hashlib.sha256((ROOT/'images/figma'/source['file']).read_bytes()).hexdigest(),source['sha256'])
 
     def test_14_map_region_returns_to_map_and_notice_is_preserved(self):
         self.go('estate-map.html')

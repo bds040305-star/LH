@@ -13,9 +13,6 @@
   <body data-page="index" data-view="quick">
     <div id="app">
       <div class="app">
-        <div class="statusbar" aria-hidden="true">
-          <span>9:41</span><span>◢ ▰ ▰</span>
-        </div>
         <header class="home-header">
           <a href="index.html" aria-label="LH 청약플러스 홈"
             ><img src="./images/header-icon/logo.png" alt="" /></a
@@ -63,21 +60,27 @@
             <span class="eyebrow">신청 준비</span>
             <h3>오늘 해야 할 일</h3>
             <div class="task">
-              <span class="check done" aria-hidden="true">✓</span>
+              <span class="check done" aria-hidden="true"
+                ><img src="./images/figma/checkbox-checked.png" alt=""
+              /></span>
               <div>
                 <strong>주민등록등본 준비</strong>
                 <p>발급 완료</p>
               </div>
             </div>
             <div class="task">
-              <span class="check" aria-hidden="true"></span>
+              <span class="check" aria-hidden="true"
+                ><img src="./images/figma/checkbox-empty.png" alt=""
+              /></span>
               <div>
                 <strong>가족 서명 요청</strong>
                 <p>서류 준비 화면에서 확인해 주세요</p>
               </div>
             </div>
             <div class="task">
-              <span class="check" aria-hidden="true"></span>
+              <span class="check" aria-hidden="true"
+                ><img src="./images/figma/checkbox-empty.png" alt=""
+              /></span>
               <div>
                 <strong>접수 마감일 확인</strong>
                 <p>마감 전에 미리 준비해 두세요</p>
@@ -90,7 +93,9 @@
           <section class="section">
             <div class="row between">
               <span class="eyebrow">저장한 공고</span
-              ><span style="color: var(--blue)">♧</span>
+              ><span class="interest-icon"
+                ><img src="./images/figma/bookmark.svg" alt=""
+              /></span>
             </div>
             <h3>관심 공고</h3>
             <div class="empty">관심 공고를 모아보세요</div>
@@ -114,25 +119,21 @@
         </footer>
         <nav class="nav" aria-label="주요 메뉴">
           <a href="index.html" class="active" aria-current="page"
-            ><img src="./images/footer-icon/home.svg" alt="" /><span
-              >홈</span
-            ></a
+            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
           ><a href="custom-list.html"
-            ><img src="./images/footer-icon/note.svg" alt="" /><span
+            ><img src="./images/figma/nav-file.png" alt="" /><span
               >맞춤공고</span
             ></a
           ><a href="schedule.html"
-            ><img src="./images/footer-icon/calinder.svg" alt="" /><span
+            ><img src="./images/figma/nav-calendar.png" alt="" /><span
               >내 일정</span
             ></a
           ><a href="estate-map.html"
-            ><img src="./images/footer-icon/map.svg" alt="" /><span
+            ><img src="./images/figma/nav-map.png" alt="" /><span
               >부동산 맵</span
             ></a
           ><a href="mypage.html"
-            ><img src="./images/footer-icon/people.svg" alt="" /><span
-              >MY</span
-            ></a
+            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
           >
         </nav>
         <div id="modal-root">
@@ -148,26 +149,22 @@
               <div class="row between">
                 <h2 id="sheet-title">무엇을 도와드릴까요?</h2>
                 <button class="close" data-action="close" aria-label="닫기">
-                  ×
+                  <img src="./images/figma/close.png" alt="" />
                 </button>
               </div>
               <p>자주 찾는 메뉴를 모았어요.</p>
               <div class="quick-grid">
                 <a href="custom-conditions.html"
-                  ><img
-                    src="./images/main-popup-icon/filter.svg"
-                    alt=""
-                  /><strong>맞춤 조건 설정</strong
+                  ><img src="./images/figma/sliders.png" alt="" /><strong
+                    >맞춤 조건 설정</strong
                   ><small>내 조건에 맞는 공고</small></a
                 ><a href="schedule.html"
-                  ><img src="./images/main-popup-icon/cal.svg" alt="" /><strong
+                  ><img src="./images/figma/calendar.png" alt="" /><strong
                     >청약 일정</strong
                   ><small>내 일정 한눈에 보기</small></a
                 ><a href="document-checklist.html"
-                  ><img
-                    src="./images/main-popup-icon/paper.svg"
-                    alt=""
-                  /><strong>청약 가이드</strong
+                  ><img src="./images/figma/file.png" alt="" /><strong
+                    >청약 가이드</strong
                   ><small>처음이라면 읽어보세요</small></a
                 ><a href="help.html"
                   ><img src="./images/main-popup-icon/qua.svg" alt="" /><strong

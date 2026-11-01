@@ -56,6 +56,8 @@
     );
   const icon = (name, folder = "icon") =>
     `<img src="./images/${folder}/${name}" alt="">`;
+  const bookmarkIcon = (saved = false) =>
+    icon(saved ? "bookmark-saved.svg" : "bookmark.svg", "figma");
   const button = (text, action, kind = "", attrs = "") =>
     `<button type="button" class="btn ${kind}" data-action="${action}" ${attrs}>${text}</button>`;
   const link = (text, href, kind = "") =>
@@ -72,11 +74,11 @@
   const signatureImage = () =>
     `<div class="signature-preview">${state.image ? `<img src="${escape(state.image)}" alt="가족이 남긴 서명">` : sampleSignature}</div>`;
   const navItems = [
-    ["index", "홈", "home.svg"],
-    ["custom-list", "맞춤공고", "note.svg"],
-    ["schedule", "내 일정", "calinder.svg"],
-    ["estate-map", "부동산 맵", "map.svg"],
-    ["mypage", "MY", "people.svg"],
+    ["index", "홈", "nav-home.png"],
+    ["custom-list", "맞춤공고", "nav-file.png"],
+    ["schedule", "내 일정", "nav-calendar.png"],
+    ["estate-map", "부동산 맵", "nav-map.png"],
+    ["mypage", "MY", "nav-user.png"],
   ];
   function nav(active = route) {
     if (
@@ -92,18 +94,18 @@
     )
       active = "custom-list";
     if (active === "application-status") active = "mypage";
-    return `<nav class="nav" aria-label="주요 메뉴">${navItems.map(([r, t, i]) => `<a href="${r}.html" ${r === active ? 'class="active" aria-current="page"' : ""}>${icon(i, "footer-icon")}<span>${t}</span></a>`).join("")}</nav>`;
+    return `<nav class="nav" aria-label="주요 메뉴">${navItems.map(([r, t, i]) => `<a href="${r}.html" ${r === active ? 'class="active" aria-current="page"' : ""}>${icon(i, "figma")}<span>${t}</span></a>`).join("")}</nav>`;
   }
   const footer = () =>
     `<footer class="footer"><div class="footer-top"><img src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png" alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"><img src="./images/footer-icon/한국토지주택공사.png" alt="한국토지주택공사"></div><p>52852 경상남도 진주시 충의로 19 (충무공동) · <button data-action="privacy">개인정보 처리방침</button><br>Copyright 2026 LH All rights reserved. · 포트폴리오 시연</p></footer>`;
   const noticeTitle = "수원시 청년 매입임대<br>예비입주자 모집";
   const activeNoticeTitle = () => notices[state.noticeId]?.[0] || noticeTitle;
   const todo = (title, sub, done = true) =>
-    `<div class="task"><span class="check ${done ? "done" : ""}" aria-hidden="true">${done ? "✓" : ""}</span><div><strong>${title}</strong><p>${sub}</p></div></div>`;
+    `<div class="task"><span class="check ${done ? "done" : ""}" aria-hidden="true">${icon(done ? "checkbox-checked.png" : "checkbox-empty.png", "figma")}</span><div><strong>${title}</strong><p>${sub}</p></div></div>`;
   const doc = (title, sub, done = true) =>
-    `<div class="doc-item"><span class="check ${done ? "done" : ""}" aria-hidden="true">${done ? "✓" : ""}</span><div><strong>${title}</strong><small class="${done ? "done-text" : ""}">${sub}</small></div></div>`;
+    `<div class="doc-item"><span class="check ${done ? "done" : ""}" aria-hidden="true">${icon(done ? "checkbox-checked.png" : "checkbox-empty.png", "figma")}</span><div><strong>${title}</strong><small class="${done ? "done-text" : ""}">${sub}</small></div></div>`;
   function home() {
-    return `<header class="home-header"><a href="index.html" aria-label="LH 청약플러스 홈">${icon("logo.png", "header-icon")}</a><button class="icon-btn" data-action="consult" aria-label="상담 안내">${icon("call.svg", "header-icon")}</button><button class="icon-btn" data-action="search" aria-label="공고 검색">${icon("serch.svg", "header-icon")}</button><button class="icon-btn" data-action="quick" aria-label="빠른 메뉴 열기">${icon("ham-btn.svg", "header-icon")}</button></header><main class="content"><section class="home-intro">${eyebrow("내 집 마련 여정")}<h2>오늘도 내 집 마련을<br><span>차근차근 준비해요</span></h2><p>나에게 맞는 공고와 준비할 일을<br>한눈에 확인해 보세요.</p></section><section class="section"><div class="row between">${eyebrow("나의 맞춤 공고")}<a class="text-link" href="custom-conditions.html">조건 편집 ›</a></div><h3>나에게 맞는 공고</h3><div class="stats"><div class="stat"><span>신청 가능</span><strong>3<small>건</small></strong></div><div class="stat"><span>마감 임박</span><strong>1<small>건</small></strong></div></div>${link("맞춤 공고 확인하기", "custom-list.html")}</section><section class="section">${eyebrow("신청 준비")}<h3>오늘 해야 할 일</h3>${todo("주민등록등본 준비", "발급 완료")}${todo("가족 서명 요청", "서류 준비 화면에서 확인해 주세요", false)}${todo("접수 마감일 확인", "마감 전에 미리 준비해 두세요", false)}<a class="text-link" href="document-checklist.html">서류 준비하러 가기 ›</a></section><section class="section"><div class="row between">${eyebrow("저장한 공고")}<span style="color:var(--blue)">♧</span></div><h3>관심 공고</h3>${state.bookmarks.length ? state.bookmarks.map((id) => `<a class="notice" href="notice-detail.html?id=${id}">${notices[id][0]}</a>`).join("") : '<div class="empty">관심 공고를 모아보세요</div>'}</section></main>`;
+    return `<header class="home-header"><a href="index.html" aria-label="LH 청약플러스 홈">${icon("logo.png", "header-icon")}</a><button class="icon-btn" data-action="consult" aria-label="상담 안내">${icon("call.svg", "header-icon")}</button><button class="icon-btn" data-action="search" aria-label="공고 검색">${icon("serch.svg", "header-icon")}</button><button class="icon-btn" data-action="quick" aria-label="빠른 메뉴 열기">${icon("ham-btn.svg", "header-icon")}</button></header><main class="content"><section class="home-intro">${eyebrow("내 집 마련 여정")}<h2>오늘도 내 집 마련을<br><span>차근차근 준비해요</span></h2><p>나에게 맞는 공고와 준비할 일을<br>한눈에 확인해 보세요.</p></section><section class="section"><div class="row between">${eyebrow("나의 맞춤 공고")}<a class="text-link" href="custom-conditions.html">조건 편집 ›</a></div><h3>나에게 맞는 공고</h3><div class="stats"><div class="stat"><span>신청 가능</span><strong>3<small>건</small></strong></div><div class="stat"><span>마감 임박</span><strong>1<small>건</small></strong></div></div>${link("맞춤 공고 확인하기", "custom-list.html")}</section><section class="section">${eyebrow("신청 준비")}<h3>오늘 해야 할 일</h3>${todo("주민등록등본 준비", "발급 완료")}${todo("가족 서명 요청", "서류 준비 화면에서 확인해 주세요", false)}${todo("접수 마감일 확인", "마감 전에 미리 준비해 두세요", false)}<a class="text-link" href="document-checklist.html">서류 준비하러 가기 ›</a></section><section class="section"><div class="row between">${eyebrow("저장한 공고")}<span class="interest-icon">${bookmarkIcon()}</span></div><h3>관심 공고</h3>${state.bookmarks.length ? state.bookmarks.map((id) => `<a class="notice" href="notice-detail.html?id=${id}">${notices[id][0]}</a>`).join("") : '<div class="empty">관심 공고를 모아보세요</div>'}</section></main>`;
   }
   function conditions() {
     const count =
@@ -146,7 +148,7 @@
     return notices
       .map(([title, sub, date], i) =>
         selected.includes(notices[i])
-          ? `<article class="notice">${badge(i === 2 ? "마감 임박" : "접수 중", i === 2 ? "orange" : "")}<button class="bookmark" data-bookmark="${i}" aria-label="${title.replace("<br>", " ")} 관심 공고 저장" aria-pressed="${state.bookmarks.includes(i)}">${state.bookmarks.includes(i) ? "▣" : "♧"}</button><a href="notice-detail.html?id=${i}"><h3>${title}</h3><p>${sub}</p><small>접수 마감 ${date}</small></a></article>`
+          ? `<article class="notice">${badge(i === 2 ? "마감 임박" : "접수 중", i === 2 ? "orange" : "")}<button class="bookmark" data-bookmark="${i}" aria-label="${title.replace("<br>", " ")} 관심 공고 저장" aria-pressed="${state.bookmarks.includes(i)}">${bookmarkIcon(state.bookmarks.includes(i))}</button><a href="notice-detail.html?id=${i}"><h3>${title}</h3><p>${sub}</p><small>접수 마감 ${date}</small></a></article>`
           : "",
       )
       .join("");
@@ -157,14 +159,14 @@
       state.noticeId = i;
       save();
     }
-    return `${header("공고 상세", "custom-list.html", `<button class="side" data-bookmark="${i}" aria-pressed="${state.bookmarks.includes(i)}" aria-label="관심 공고 저장">${state.bookmarks.includes(i) ? "▣" : "♧"}</button>`)}<main class="content">${badge()}<h2 class="detail-title">${notices[i][0]}</h2><p class="muted">${notices[i][1]}</p><section class="section">${eyebrow("공고 기본정보")}${[
+    return `${header("공고 상세", "custom-list.html", `<button class="side bookmark-control" data-bookmark="${i}" aria-pressed="${state.bookmarks.includes(i)}" aria-label="관심 공고 저장">${bookmarkIcon(state.bookmarks.includes(i))}</button>`)}<main class="content">${badge()}<h2 class="detail-title">${notices[i][0]}</h2><p class="muted">${notices[i][1]}</p><section class="section">${eyebrow("공고 기본정보")}${[
       ["접수 기간", `2026.09.08 – ${notices[i][2]}`],
       ["공급 대상", "무주택 청년 · 대학생 · 취업준비생"],
       ["모집 지역", notices[i][1].split(" · ")[1]],
     ]
       .map(
-        ([a, b]) =>
-          `<div class="bullet"><div><strong>${a}</strong><small>${b}</small></div></div>`,
+        ([a, b], index) =>
+          `<div class="bullet with-icon">${icon(["clock.png", "user.png", "pin.png"][index], "figma")}<div><strong>${a}</strong><small>${b}</small></div></div>`,
       )
       .join(
         "",
@@ -200,7 +202,7 @@
       return `${header("서명 완료", "document-checklist.html")}<main class="content">${eyebrow("서명 완료", "green")}<section class="success"><div class="tick">✓</div><h2>서명이 전달됐어요.</h2><p>도윤님의 서류 준비 화면에 반영됐어요.</p></section><h3>내가 남긴 서명</h3>${signatureImage()}${button("신청자 화면 확인하기", "return-applicant", "secondary")}<p class="muted">포트폴리오 시연으로 실제 개인정보나 전자서명은 전송되지 않습니다.</p><button class="text-link" data-action="reset-demo">다시 처음부터 시연하기 ↺</button></main>`;
     if (familyStage === "sign")
       return `${header("서명하기", "signature-request.html")}<main class="content">${eyebrow("가족 서명 · 2/2")}<section class="hero"><h3 style="margin:0">아래 칸에 손가락으로 서명해 주세요</h3></section><div class="canvas-wrap"><div class="canvas-box"><canvas id="signature-canvas" aria-label="서명 입력 영역" tabindex="0"></canvas><span class="canvas-placeholder" ${drawn ? "hidden" : ""}>여기에 서명해 주세요</span></div></div>${button("다시 쓰기", "clear-signature", "secondary")}<section class="section"><h3>서명 미리보기</h3><small>개인정보 수집·이용 동의서 · 가족</small><div class="signature-preview" id="live-preview">${drawn ? sampleSignature : "<small>서명하면 여기에 표시돼요</small>"}</div>${button("서명 완료", "complete-signature", "", drawn ? "" : "disabled")}<p class="feedback" id="signature-feedback" role="status"></p><small>서명을 완료하면 신청자에게 전달됩니다.</small></section></main>`;
-    return `${header("서류 내용 확인", "signature-sent.html")}<main class="content">${eyebrow("가족 서명 · 1/2")}<h2>도윤 님이<br>서명을 요청했어요</h2><section class="paper"><h3>개인정보 수집·이용 동의서</h3><p>서류 제출을 위해 확인이 필요해요.</p><p>서명 요청자: 도윤<br>요청 서류: 개인정보 수집·이용 동의서<br>사용 목적: LH 청약 신청</p><small>실제 개인정보를 수집하지 않는 포트폴리오 시연입니다. 내용을 확인한 뒤 서명해 주세요.</small></section><label class="consent"><input id="consent" type="checkbox" ${consent ? "checked" : ""}>서류 내용을 확인했고 서명에 동의합니다.</label>${button("서명하러 가기", "start-signature", "", consent ? "" : "disabled")}<small>확인 후에만 서명을 진행할 수 있어요.</small></main>`;
+    return `${header("서류 내용 확인", "signature-sent.html")}<main class="content">${eyebrow("가족 서명 · 1/2")}<h2>도윤 님이<br>서명을 요청했어요</h2><section class="paper"><h3>개인정보 수집·이용 동의서</h3><p>서류 제출을 위해 확인이 필요해요.</p><p>서명 요청자: 도윤<br>요청 서류: 개인정보 수집·이용 동의서<br>사용 목적: LH 청약 신청</p><small>실제 개인정보를 수집하지 않는 포트폴리오 시연입니다. 내용을 확인한 뒤 서명해 주세요.</small></section><label class="consent"><input id="consent" type="checkbox" ${consent ? "checked" : ""}>${icon(consent ? "checkbox-checked.png" : "checkbox-empty.png", "figma")}서류 내용을 확인했고 서명에 동의합니다.</label>${button("서명하러 가기", "start-signature", "", consent ? "" : "disabled")}<small>확인 후에만 서명을 진행할 수 있어요.</small></main>`;
   }
   function openedPage() {
     return `${header("서명 진행 현황", "signature-status.html")}<main class="content">${eyebrow("가족 서명")}<h2>가족이 서류를<br>확인했어요</h2><section class="panel soft"><ol class="step-list"><li><strong>요청함</strong><small>가족에게 요청을 보냈어요.</small></li><li><strong>링크 열림</strong><small>가족이 서류 내용을 확인했어요.</small></li><li><strong>서명 대기</strong><small>서명이 완료되면 알려드릴게요.</small></li></ol></section>${link("서류 준비로 돌아가기", "signature-status.html")}${link("가족 서명 화면 확인하기", "signature-request.html", "secondary")}</main>`;
@@ -222,11 +224,11 @@
     )}</div><h3 id="selected-day">9월 ${selectedDay}일 일정</h3><div id="day-tasks">${selectedDay === 18 ? `${state.schedule.map((id) => `<a href="notice-detail.html?id=${id}">${todo(notices[id][0], "내가 추가한 공고 일정", false)}</a>`).join("")}${todo("가족 서명 확인", "수원시 청년 매입임대")}${todo("주민등록등본 준비", "발급해서 미리 준비해 두세요", false)}` : '<p class="empty">등록된 일정이 없어요.</p>'}</div><section class="panel warning">${eyebrow("놓치지 마세요", "orange")}<h3>수원시 청년 매입임대<br>서류 제출을 준비해요</h3>${link("공고 확인하기", "notice-detail.html", "secondary")}${link("준비할 서류 보기", "document-checklist.html", "secondary")}</section></main>`;
   }
   function application() {
-    return `${header("신청 현황", "mypage.html")}<main class="content">${badge("진행 중")}<h2 style="margin-top:22px">서류 심사가<br>진행 중이에요</h2><p class="muted">수원시 청년 매입임대</p><section class="panel soft"><ol class="step-list"><li><strong>서류 제출 완료</strong><small>필요한 서류를 모두 제출했어요.</small></li><li><strong>서류 심사 중</strong><small>제출 서류를 확인하고 있어요.</small></li><li><strong>결과 발표 예정</strong><small>심사 결과가 나오면 알려드릴게요.</small></li></ol></section><h3>제출한 서류</h3><a class="file" href="document-checklist.html">${icon("paper.svg", "main-popup-icon")}가족관계증명서<span style="margin-left:auto;color:#777">확인 ›</span></a><p class="muted">결과 발표 전까지 제출한 서류를 확인할 수 있어요.</p>${link("내 신청 확인하기", "mypage.html")}</main>`;
+    return `${header("신청 현황", "mypage.html")}<main class="content">${badge("진행 중")}<h2 style="margin-top:22px">서류 심사가<br>진행 중이에요</h2><p class="muted">수원시 청년 매입임대</p><section class="panel soft"><ol class="step-list"><li><strong>서류 제출 완료</strong><small>필요한 서류를 모두 제출했어요.</small></li><li><strong>서류 심사 중</strong><small>제출 서류를 확인하고 있어요.</small></li><li><strong>결과 발표 예정</strong><small>심사 결과가 나오면 알려드릴게요.</small></li></ol></section><h3>제출한 서류</h3><a class="file" href="document-checklist.html">${icon("file.png", "figma")}가족관계증명서<span style="margin-left:auto;color:#777">확인 ›</span></a><p class="muted">결과 발표 전까지 제출한 서류를 확인할 수 있어요.</p>${link("내 신청 확인하기", "mypage.html")}</main>`;
   }
   let mapFilter = "match";
   function mapPage() {
-    return `${header("부동산맵")}<main class="content"><h3>지역</h3><button class="select" data-action="map-region">${escape(state.region || "지역을 선택해 주세요")}<span>⌄</span></button><div class="chip-row"><button class="chip ${mapFilter === "match" ? "active" : ""}" data-map="match" aria-pressed="${mapFilter === "match"}">내 조건만</button><button class="chip ${mapFilter === "all" ? "active" : ""}" data-map="all" aria-pressed="${mapFilter === "all"}">전체 보기</button></div><div class="map" role="group" aria-label="주변 공고 위치 개략도"><span class="map-label" style="left:20px;top:25px">수원시</span><span class="map-label" style="right:20px;bottom:25px">성남시</span><button style="left:25%;top:40%" data-pin="0" aria-label="수원시 청년 매입임대"><span>1</span></button><button style="left:66%;top:57%" data-pin="1" aria-label="성남시 매입임대"><span>2</span></button>${mapFilter === "all" ? '<button style="left:53%;top:19%" data-pin="2" aria-label="하남시 행복주택"><span>3</span></button>' : ""}</div><section class="hero"><h2>주변 공고 <span style="color:#6d9b3d">${mapFilter === "all" ? 3 : 2}건</span></h2><p>실제 위치 서비스가 아닌 공고 위치 시연 지도입니다.</p></section>${notices
+    return `${header("부동산맵")}<main class="content"><h3>지역</h3><button class="select" data-action="map-region">${escape(state.region || "지역을 선택해 주세요")}<span>⌄</span></button><div class="chip-row"><button class="chip ${mapFilter === "match" ? "active" : ""}" data-map="match" aria-pressed="${mapFilter === "match"}">내 조건만</button><button class="chip ${mapFilter === "all" ? "active" : ""}" data-map="all" aria-pressed="${mapFilter === "all"}">전체 보기</button></div><div class="map" role="group" aria-label="주변 공고 위치 개략도"><span class="map-label" style="left:20px;top:25px">수원시</span><span class="map-label" style="right:20px;bottom:25px">성남시</span><button style="left:25%;top:40%" data-pin="0" aria-label="수원시 청년 매입임대">${icon("pin.png", "figma")}</button><button style="left:66%;top:57%" data-pin="1" aria-label="성남시 매입임대">${icon("pin.png", "figma")}</button>${mapFilter === "all" ? '<button style="left:53%;top:19%" data-pin="2" aria-label="하남시 행복주택"><img src="./images/figma/pin.png" alt=""></button>' : ""}</div><section class="hero"><h2>주변 공고 <span style="color:#6d9b3d">${mapFilter === "all" ? 3 : 2}건</span></h2><p>실제 위치 서비스가 아닌 공고 위치 시연 지도입니다.</p></section>${notices
       .slice(0, mapFilter === "all" ? 3 : 2)
       .map(
         ([title], i) =>
@@ -235,7 +237,7 @@
       .join("")}</main>`;
   }
   function mypage() {
-    return `${header("마이페이지")}<main class="content"><section class="profile"><span class="avatar" aria-hidden="true">♙</span><div><strong>도윤님</strong><br><a class="text-link" href="custom-conditions.html">내 조건 프로필 관리 ›</a></div></section><h3>신청 현황</h3><a class="panel soft" href="application-status.html" style="display:block">${eyebrow("수원시 청년 매입임대")}<h3>서류 심사 중 <span style="float:right;font-size:10px;color:#777">진행 현황 ›</span></h3><div class="progress"><i style="width:66%"></i></div><div class="row between"><small>서류 제출</small><small>심사 중</small><small>결과 발표</small></div><p style="color:#6b9b36;font-size:11px">✓ 제출한 서류를 확인하고 있어요.</p></a><h3>제출 서류함</h3><button class="select" data-action="files">${icon("paper.svg", "main-popup-icon")}가족관계증명서 <span>⌄</span></button><div id="my-files" hidden><a class="file" href="document-checklist.html">서류 준비 현황 확인 ›</a></div><div style="height:80px"></div></main>`;
+    return `${header("마이페이지")}<main class="content"><section class="profile"><span class="avatar" aria-hidden="true">${icon("user.png", "figma")}</span><div><strong>도윤님</strong><br><a class="text-link" href="custom-conditions.html">내 조건 프로필 관리 ›</a></div></section><h3>신청 현황</h3><a class="panel soft" href="application-status.html" style="display:block">${eyebrow("수원시 청년 매입임대")}<h3>서류 심사 중 <span style="float:right;font-size:10px;color:#777">진행 현황 ›</span></h3><div class="progress"><i style="width:66%"></i></div><div class="row between"><small>서류 제출</small><small>심사 중</small><small>결과 발표</small></div><p style="color:#6b9b36;font-size:11px">✓ 제출한 서류를 확인하고 있어요.</p></a><h3>제출 서류함</h3><button class="select" data-action="files">${icon("file.png", "figma")}가족관계증명서 <span>⌄</span></button><div id="my-files" hidden><a class="file" href="document-checklist.html">서류 준비 현황 확인 ›</a></div><div style="height:80px"></div></main>`;
   }
   const views = window.LH_SCREENS.map((screen) => [screen.title, screen.file]);
   function gallery() {
@@ -257,7 +259,7 @@
         )
         .join(
           "",
-        )}</section><section><h2>03 Layout & Shape</h2><h3>390px / 4 Columns</h3><p>좌우 여백 22px · 카드 간격 16px<br>헤더 높이 66px · 하단 메뉴 80px<br>버튼 높이 46px · 카드 모서리 20px</p><div class="chip-row"><span class="chip active">2px</span><span class="chip">4px</span><span class="chip">8px</span><span class="chip">16px</span></div><small>본문 → 카드 → 공통 푸터 → 하단 메뉴<br>바텀시트는 화면 하단에서 열립니다.</small></section><section><h2>04 State & Use</h2>${badge()} ${badge("완료", "green")} ${badge("가족 서명 필요", "orange")}<p>선택한 조건은 파란색<br>준비 완료는 초록색<br>대기·재요청은 주황색</p><h3>포트폴리오 안내</h3><small>실제 메시지 발송, 전자서명 인증, 청약 신청은 하지 않습니다. 상태는 현재 브라우저에만 저장됩니다.</small></section></div><section class="guide-components"><h3>공통 컴포넌트 · 버튼 / 상태 / 선택 / 하단 메뉴</h3><div class="row">${link("기본 버튼", "index.html")}${link("보조 버튼", "custom-conditions.html", "outline")}<button class="btn" disabled>비활성 버튼</button>${badge()}${badge("완료", "green")}${badge("가족 서명 필요", "orange")}<select class="select" aria-label="지역 예시"><option>경기도 · 수원시</option></select><label><input type="checkbox" checked> 선택 완료</label></div><div class="nav-examples">${navItems.map(([r]) => nav(r)).join("")}</div>${footer()}<div class="sample-logo">${icon("logo.png", "header-icon")}</div></section></section><div class="gallery-heading"><div class="overview-links"><a href="index.html">홈에서 시작하기 ↗</a><a href="style-guide.html">스타일 가이드 ↗</a><a href="help.html">도움말 ↗</a></div><h2>01–23 · 기본 흐름에 적용한 화면</h2><p>기본 화면과 팝업·동의·입력·완료 상태까지 모두 코드로 구현했습니다.</p></div><section class="screen-grid">${views.map(([title, url], i) => `<article class="screen-card"><a href="${url}">${String(i + 1).padStart(2, "0")} · ${title} ↗</a><div class="screen-viewport"><iframe title="${title}" src="${url}${url.includes("?") ? "&" : "?"}gallery=1" loading="eager"></iframe></div></article>`).join("")}</section>`;
+        )}</section><section><h2>03 Layout & Shape</h2><h3>390px / 4 Columns</h3><p>좌우 여백 22px · 카드 간격 16px<br>헤더 높이 66px · 하단 메뉴 80px<br>버튼 높이 46px · 카드 모서리 20px</p><div class="chip-row"><span class="chip active">2px</span><span class="chip">4px</span><span class="chip">8px</span><span class="chip">16px</span></div><small>본문 → 카드 → 공통 푸터 → 하단 메뉴<br>바텀시트는 화면 하단에서 열립니다.</small></section><section><h2>04 State & Use</h2>${badge()} ${badge("완료", "green")} ${badge("가족 서명 필요", "orange")}<p>선택한 조건은 파란색<br>준비 완료는 초록색<br>대기·재요청은 주황색</p><h3>포트폴리오 안내</h3><small>실제 메시지 발송, 전자서명 인증, 청약 신청은 하지 않습니다. 상태는 현재 브라우저에만 저장됩니다.</small></section></div><section class="guide-components"><h3>공통 컴포넌트 · 버튼 / 상태 / 선택 / 하단 메뉴</h3><div class="row">${link("기본 버튼", "index.html")}${link("보조 버튼", "custom-conditions.html", "outline")}<button class="btn" disabled>비활성 버튼</button>${badge()}${badge("완료", "green")}${badge("가족 서명 필요", "orange")}<select class="select" aria-label="지역 예시"><option>경기도 · 수원시</option></select><label class="guide-check"><span class="check"><input type="checkbox" checked aria-label="선택 완료 예시"></span> 선택 완료</label></div><div class="nav-examples">${navItems.map(([r]) => nav(r)).join("")}</div>${footer()}<div class="sample-logo">${icon("logo.png", "header-icon")}</div></section></section><div class="gallery-heading"><div class="overview-links"><a href="index.html">홈에서 시작하기 ↗</a><a href="style-guide.html">스타일 가이드 ↗</a><a href="help.html">도움말 ↗</a></div><h2>01–23 · 기본 흐름에 적용한 화면</h2><p>기본 화면과 팝업·동의·입력·완료 상태까지 모두 코드로 구현했습니다.</p></div><section class="screen-grid">${views.map(([title, url], i) => `<article class="screen-card"><a href="${url}">${String(i + 1).padStart(2, "0")} · ${title} ↗</a><div class="screen-viewport"><iframe title="${title}" src="${url}${url.includes("?") ? "&" : "?"}gallery=1" loading="eager"></iframe></div></article>`).join("")}</section>`;
     const resize = () => {
       $$(".screen-viewport").forEach((el) => {
         const frame = el.firstElementChild;
@@ -309,7 +311,7 @@
     }
     const page = pages[route] || home;
     $("#app").innerHTML =
-      `<div class="app"><div class="statusbar" aria-hidden="true"><span>9:41</span><span>◢ ▰ ▰</span></div>${page()}${footer()}${nav()}<div id="modal-root"></div><div id="toast" class="toast" role="status" hidden></div></div>`;
+      `<div class="app">${page()}${footer()}${nav()}<div id="modal-root"></div><div id="toast" class="toast" role="status" hidden></div></div>`;
     if (route === "signature-request" && familyStage === "sign") setupCanvas();
   }
   let modalOpener = null,
@@ -320,7 +322,7 @@
     oldOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     $("#modal-root").innerHTML =
-      `<div class="overlay"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"><div class="handle"></div><div class="row between"><h2 id="sheet-title">${title}</h2><button class="close" data-action="close" aria-label="닫기">×</button></div>${body}</section></div>`;
+      `<div class="overlay"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"><div class="handle"></div><div class="row between"><h2 id="sheet-title">${title}</h2><button class="close" data-action="close" aria-label="닫기">${icon("close.png", "figma")}</button></div>${body}</section></div>`;
     $(".sheet").focus();
   }
   function closeSheet() {
@@ -374,14 +376,14 @@
       "무엇을 도와드릴까요?",
       `<p>자주 찾는 메뉴를 모았어요.</p><div class="quick-grid">${[
         [
-          "filter.svg",
+          "sliders.png",
           "맞춤 조건 설정",
           "내 조건에 맞는 공고",
           "custom-conditions.html",
         ],
-        ["cal.svg", "청약 일정", "내 일정 한눈에 보기", "schedule.html"],
+        ["calendar.png", "청약 일정", "내 일정 한눈에 보기", "schedule.html"],
         [
-          "paper.svg",
+          "file.png",
           "청약 가이드",
           "처음이라면 읽어보세요",
           "document-checklist.html",
@@ -390,7 +392,7 @@
       ]
         .map(
           ([i, t, s, h]) =>
-            `<a href="${h}">${icon(i, "main-popup-icon")}<strong>${t}</strong><small>${s}</small></a>`,
+            `<a href="${h}">${icon(i, i.endsWith(".png") ? "figma" : "main-popup-icon")}<strong>${t}</strong><small>${s}</small></a>`,
         )
         .join("")}</div>`,
     );
@@ -514,7 +516,7 @@
       save();
       const pressed = state.bookmarks.includes(n);
       el.setAttribute("aria-pressed", String(pressed));
-      el.textContent = pressed ? "▣" : "♧";
+      el.innerHTML = bookmarkIcon(pressed);
       toast(pressed ? "관심 공고에 저장했어요." : "관심 공고에서 해제했어요.");
       return;
     }

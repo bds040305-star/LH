@@ -1,0 +1,100 @@
+[
+  {
+    "file": "nav-home.png",
+    "source_archive": 1,
+    "source_path": "LH 2026/Navigation/Icon/home.png",
+    "size": [24, 24],
+    "sha256": "ebd92b25038b88ef6053660848ecab06fb77f8c279b4c5e21d9571624cb5664a"
+  },
+  {
+    "file": "nav-file.png",
+    "source_archive": 2,
+    "source_path": "LH 2026/Navigation/Icon/file.png",
+    "size": [24, 24],
+    "sha256": "a71a476fcbf6b172d16d605370a9e867ba17f3c304acf9dd063d665214a45506"
+  },
+  {
+    "file": "nav-calendar.png",
+    "source_archive": 3,
+    "source_path": "LH 2026/Navigation/Icon/calendar.png",
+    "size": [24, 24],
+    "sha256": "767ab49255908baf5a5ea94ed37d4ebe3cb47b600f6a0862c87c33d8fe36aae4"
+  },
+  {
+    "file": "nav-map.png",
+    "source_archive": 4,
+    "source_path": "LH 2026/Navigation/Icon/map.png",
+    "size": [24, 24],
+    "sha256": "5afe7658cc721303f1b8237b7dad7ecdaf6292b620379d0ec4ba862491590476"
+  },
+  {
+    "file": "nav-user.png",
+    "source_archive": 5,
+    "source_path": "LH 2026/Navigation/Icon/user.png",
+    "size": [24, 24],
+    "sha256": "60c16e05a3c618063a1369d2a2ac093803fcb9f81fbc2874ecc969be65a1db36"
+  },
+  {
+    "file": "checkbox-checked.png",
+    "source_archive": 6,
+    "source_path": "Checklist/Checkbox.png",
+    "size": [24, 24],
+    "sha256": "e86c91791e30d395505e880645913645fbfdd6178fa3fb02ed50b0d9e4925a87"
+  },
+  {
+    "file": "checkbox-empty.png",
+    "source_archive": 7,
+    "source_path": "Checklist/Checkbox.png",
+    "size": [24, 24],
+    "sha256": "f18c1849690067226de22589ba0f26d7a8e22a9403d40a1a9f61c85a740fcbd9"
+  },
+  {
+    "file": "clock.png",
+    "source_archive": 8,
+    "source_path": "Icon/clock.png",
+    "size": [24, 24],
+    "sha256": "efd2b28141adbebb77e4562a31b168888a0906870d415003dbb5300d663be271"
+  },
+  {
+    "file": "sliders.png",
+    "source_archive": 9,
+    "source_path": "Icon/sliders.png",
+    "size": [24, 24],
+    "sha256": "fe8c6be0f21bae02d46ae74ecca145322e254908dbcb01a3417b0910e1289662"
+  },
+  {
+    "file": "calendar.png",
+    "source_archive": 10,
+    "source_path": "Icon/calendar.png",
+    "size": [24, 24],
+    "sha256": "d46ecb881f9742e0b1f98c38681066a68656bc85157e3df2989d299dc189c0cf"
+  },
+  {
+    "file": "user.png",
+    "source_archive": 11,
+    "source_path": "Icon/user.png",
+    "size": [24, 24],
+    "sha256": "1d709fd8d3e1d50e5fe7c935b9636f421d2d817f65e434e9c9e14e5667fa4e46"
+  },
+  {
+    "file": "file.png",
+    "source_archive": 12,
+    "source_path": "Icon/file.png",
+    "size": [24, 24],
+    "sha256": "e5a96f37ae839ab4d824f07b75080125b9b98225e51bf7b929b162ac0906dd0d"
+  },
+  {
+    "file": "close.png",
+    "source_archive": 13,
+    "source_path": "Icon button/Icon/close.png",
+    "size": [24, 24],
+    "sha256": "2fcaa1890e4b9fb7f6120b4155586702f22a63b401e2f01c44f4dbd57bc955f0"
+  },
+  {
+    "file": "pin.png",
+    "source_archive": 14,
+    "source_path": "지역/Icon/pin.png",
+    "size": [24, 24],
+    "sha256": "d283ada3d2a1cca0621d3f3d2e15644eb59aa4e15a4029ecd34a770f6576587d"
+  }
+]
