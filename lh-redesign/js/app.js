@@ -12,6 +12,12 @@
   const file = location.pathname.split("/").pop() || "index.html";
   const isGallery = params.has("gallery");
   const STORE = "lh-redesign-v1";
+  let listFilter =
+    params.get("filter") === "closing"
+      ? 1
+      : params.get("filter") === "bookmarks"
+        ? 2
+        : 0;
   const fresh = () => ({
     region: "",
     rent: "매입임대",
@@ -28,6 +34,8 @@
     consent: false,
     draftImage: "",
     noticeId: 0,
+    tasks: {},
+    docs: { 주민등록등본: true, 가족관계증명서: true, "소득 증빙 서류": true },
   });
   let state = fresh();
   try {
@@ -100,12 +108,41 @@
     `<footer class="footer"><div class="footer-top"><img src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png" alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"><img src="./images/footer-icon/한국토지주택공사.png" alt="한국토지주택공사"></div><p>52852 경상남도 진주시 충의로 19 (충무공동) · <button data-action="privacy">개인정보 처리방침</button><br>Copyright 2026 LH All rights reserved. · 포트폴리오 시연</p></footer>`;
   const noticeTitle = "수원시 청년 매입임대<br>예비입주자 모집";
   const activeNoticeTitle = () => notices[state.noticeId]?.[0] || noticeTitle;
-  const todo = (title, sub, done = true) =>
-    `<div class="task"><span class="check ${done ? "done" : ""}" aria-hidden="true">${icon(done ? "checkbox-checked.png" : "checkbox-empty.png", "figma")}</span><div><strong>${title}</strong><p>${sub}</p></div></div>`;
-  const doc = (title, sub, done = true) =>
-    `<div class="doc-item"><span class="check ${done ? "done" : ""}" aria-hidden="true">${icon(done ? "checkbox-checked.png" : "checkbox-empty.png", "figma")}</span><div><strong>${title}</strong><small class="${done ? "done-text" : ""}">${sub}</small></div></div>`;
+  const taskDoc = (title) => ({ "주민등록등본 준비": "주민등록등본" })[title];
+  const todo = (title, sub, done = true) => {
+    const checked = taskDoc(title)
+      ? state.docs[taskDoc(title)]
+      : title === "가족 서명 요청"
+        ? state.sent
+        : (state.tasks[title] ?? done);
+    const requestHref =
+      title === "가족 서명 요청"
+        ? state.sent
+          ? "signature-status.html"
+          : "signature-share.html"
+        : title === "가족 서명 확인"
+          ? state.signed
+            ? "signature-complete.html"
+            : "signature-status.html"
+          : "";
+    const href = {
+      "주민등록등본 준비": "document-checklist.html",
+      "가족 서명 요청": "document-checklist.html",
+      "가족 서명 확인": "signature-status.html",
+      "접수 마감일 확인": "schedule.html",
+      "필수 서류 준비": "document-checklist.html",
+    }[title];
+    const content = `<strong>${title}</strong><p>${sub}</p>`;
+    return `<div class="task"><button class="check ${checked ? "done" : ""}" type="button" data-task="${escape(title)}" ${requestHref ? `data-task-href="${requestHref}"` : ""} aria-label="${escape(title.replace(/<br>/g, " "))} 완료 표시" aria-pressed="${checked}">${icon(checked ? "checkbox-checked.png" : "checkbox-empty.png", "figma")}</button>${href ? `<a href="${href}">${content}</a>` : `<div>${content}</div>`}</div>`;
+  };
+  const doc = (title, sub, done = true) => {
+    if (title === "개인정보 수집·이용 동의서")
+      return `<div class="doc-item"><a class="check done" href="signature-complete.html" aria-label="가족 서명 확인">${icon("checkbox-checked.png", "figma")}</a><div><strong>${title}</strong><small class="done-text">${sub}</small></div></div>`;
+    const checked = state.docs[title] ?? done;
+    return `<label class="doc-item"><span class="check"><input type="checkbox" data-doc="${escape(title)}" aria-label="${escape(title)} 준비 완료" ${checked ? "checked" : ""}></span><span><strong>${title}</strong><small class="${checked ? "done-text" : ""}">${checked ? sub : "준비 전"}</small></span></label>`;
+  };
   function home() {
-    return `<header class="home-header"><a href="index.html" aria-label="LH 청약플러스 홈">${icon("logo.png", "header-icon")}</a><button class="icon-btn" data-action="consult" aria-label="상담 안내">${icon("call.svg", "header-icon")}</button><button class="icon-btn" data-action="search" aria-label="공고 검색">${icon("serch.svg", "header-icon")}</button><button class="icon-btn" data-action="quick" aria-label="빠른 메뉴 열기">${icon("ham-btn.svg", "header-icon")}</button></header><main class="content"><section class="home-intro">${eyebrow("내 집 마련 여정")}<h2>오늘도 내 집 마련을<br><span>차근차근 준비해요</span></h2><p>나에게 맞는 공고와 준비할 일을<br>한눈에 확인해 보세요.</p></section><section class="section"><div class="row between">${eyebrow("나의 맞춤 공고")}<a class="text-link" href="custom-conditions.html">조건 편집 ›</a></div><h3>나에게 맞는 공고</h3><div class="stats"><div class="stat"><span>신청 가능</span><strong>3<small>건</small></strong></div><div class="stat"><span>마감 임박</span><strong>1<small>건</small></strong></div></div>${link("맞춤 공고 확인하기", "custom-list.html")}</section><section class="section">${eyebrow("신청 준비")}<h3>오늘 해야 할 일</h3>${todo("주민등록등본 준비", "발급 완료")}${todo("가족 서명 요청", "서류 준비 화면에서 확인해 주세요", false)}${todo("접수 마감일 확인", "마감 전에 미리 준비해 두세요", false)}<a class="text-link" href="document-checklist.html">서류 준비하러 가기 ›</a></section><section class="section"><div class="row between">${eyebrow("저장한 공고")}<span class="interest-icon">${bookmarkIcon()}</span></div><h3>관심 공고</h3>${state.bookmarks.length ? state.bookmarks.map((id) => `<a class="notice" href="notice-detail.html?id=${id}">${notices[id][0]}</a>`).join("") : '<div class="empty">관심 공고를 모아보세요</div>'}</section></main>`;
+    return `<header class="home-header"><a href="index.html" aria-label="LH 청약플러스 홈">${icon("logo.png", "header-icon")}</a><button class="icon-btn" data-action="consult" aria-label="상담 안내">${icon("call.svg", "header-icon")}</button><button class="icon-btn" data-action="search" aria-label="공고 검색">${icon("serch.svg", "header-icon")}</button><button class="icon-btn" data-action="quick" aria-label="빠른 메뉴 열기">${icon("ham-btn.svg", "header-icon")}</button></header><main class="content"><section class="home-intro">${eyebrow("내 집 마련 여정")}<h2>오늘도 내 집 마련을<br><span>차근차근 준비해요</span></h2><p>나에게 맞는 공고와 준비할 일을<br>한눈에 확인해 보세요.</p></section><section class="section"><div class="row between">${eyebrow("나의 맞춤 공고")}<a class="text-link" href="custom-conditions.html">조건 편집 ›</a></div><h3>나에게 맞는 공고</h3><div class="stats"><a class="stat" href="custom-list.html" aria-label="신청 가능한 공고 3건 보기"><span>신청 가능</span><strong>3<small>건</small></strong></a><a class="stat" href="custom-list.html?filter=closing" aria-label="마감 임박 공고 1건 보기"><span>마감 임박</span><strong>1<small>건</small></strong></a></div>${link("맞춤 공고 확인하기", "custom-list.html")}</section><section class="section">${eyebrow("신청 준비")}<h3>오늘 해야 할 일</h3>${todo("주민등록등본 준비", "발급 완료")}${todo("가족 서명 요청", "서류 준비 화면에서 확인해 주세요", false)}${todo("접수 마감일 확인", "마감 전에 미리 준비해 두세요", false)}<a class="text-link" href="document-checklist.html">서류 준비하러 가기 ›</a></section><section class="section"><div class="row between">${eyebrow("저장한 공고")}<span class="interest-icon">${bookmarkIcon()}</span></div><h3>관심 공고</h3>${state.bookmarks.length ? state.bookmarks.map((id) => `<a class="notice" href="notice-detail.html?id=${id}">${notices[id][0]}</a>`).join("") : '<div class="empty">관심 공고를 모아보세요</div>'}</section></main>`;
   }
   function conditions() {
     const count =
@@ -133,9 +170,9 @@
     ],
   ];
   function noticeList() {
-    return `${header("맞춤 공고", "custom-conditions.html", '<a class="side" href="custom-conditions.html">조건 변경 ›</a>')}<main class="content"><section class="hero"><h2>지금 확인할 공고 <span style="color:#70a537">3건</span></h2><p>선택한 조건에 맞는 공고를 모았어요.</p></section><div class="chip-row">${["접수 중", "마감 임박", "관심 공고"].map((t, i) => `<button class="chip ${i === 0 ? "active" : ""}" data-list-filter="${i}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div><div id="notice-results">${noticeCards()}</div></main>`;
+    return `${header("맞춤 공고", "custom-conditions.html", '<a class="side" href="custom-conditions.html">조건 변경 ›</a>')}<main class="content"><section class="hero"><h2>지금 확인할 공고 <span style="color:#70a537">3건</span></h2><p>선택한 조건에 맞는 공고를 모았어요.</p></section><div class="chip-row">${["접수 중", "마감 임박", "관심 공고"].map((t, i) => `<button class="chip ${i === listFilter ? "active" : ""}" data-list-filter="${i}" aria-pressed="${i === listFilter}">${t}</button>`).join("")}</div><div id="notice-results">${noticeCards()}</div></main>`;
   }
-  function noticeCards(filter = 0) {
+  function noticeCards(filter = listFilter) {
     const selected = notices.filter((_, i) =>
       filter === 1
         ? i === 2
@@ -154,7 +191,13 @@
       .join("");
   }
   function detail() {
-    const i = Math.max(0, Math.min(2, Number(params.get("id")) || 0));
+    const i = Math.max(
+      0,
+      Math.min(
+        2,
+        Number(params.has("id") ? params.get("id") : state.noticeId) || 0,
+      ),
+    );
     if (!isGallery) {
       state.noticeId = i;
       save();
@@ -176,7 +219,10 @@
     const signed = preview === "signed" || state.signed;
     const sent = ["sent", "signed"].includes(preview) || state.sent;
     const opened = state.opened || signed;
-    const count = 3 + Number(signed) + Number(state.bank);
+    const count =
+      Object.values(state.docs).filter(Boolean).length +
+      Number(signed) +
+      Number(state.bank);
     return `${header("서류 준비", "notice-detail.html")}<main class="content">${eyebrow("준비 중인 공고")}<h2>${activeNoticeTitle()}</h2>${progress(count)}<div class="doc-list">${doc("주민등록등본", "준비 완료")}${doc("가족관계증명서", "준비 완료")}${doc("소득 증빙 서류", "준비 완료")}</div>${signed ? `${doc("개인정보 수집·이용 동의서", "가족 서명 완료")}${signatureImage()}${link("가족 서명 다시 확인하기", "signature-complete.html", "secondary")}` : sent ? `<section class="request-track">${eyebrow("요청 현황")}<h3>개인정보 수집·이용 동의서<br>가족 서명 요청</h3><ol><li class="done"><span>✓</span><div>요청함<small class="muted" style="display:block">${escape(state.channel)}으로 서명 요청을 보냈어요.</small></div></li><li class="${opened ? "done" : ""}"><span>${opened ? "✓" : "2"}</span><div>링크 열림<small class="muted" style="display:block">${opened ? "가족이 서류를 확인했어요." : "가족이 링크를 열면 알려드려요."}</small></div></li><li><span>3</span><div>서명 완료<small class="muted" style="display:block">아직 서명을 기다리고 있어요.</small></div></li></ol>${link("요청 진행 현황 보기", "signature-opened.html", "secondary")}${link("가족에게 도착한 요청 보기", "signature-request.html", "secondary")}${link("요청 다시 보내기", "signature-reminder.html", "secondary")}</section>` : `<section class="signature-need">${eyebrow("가족 서명 필요", "orange")}<h3>개인정보 수집·이용 동의서</h3><p>가족에게 서명을 요청해 주세요.<br>앱 설치 없이 링크에서 서명할 수 있어요.</p>${button("가족에게 서명 요청", "share")}</section>`}<label class="doc-item"><span class="check"><input type="checkbox" id="bank-copy" ${state.bank ? "checked" : ""} aria-label="통장 사본 준비 완료"></span><span><strong>통장 사본</strong><small>${state.bank ? "준비 완료" : "준비 전"}</small></span></label>${signed ? `${button(state.bank ? "신청 준비 완료 · 내 신청 확인" : "남은 서류 확인하기", "remaining")}<p class="hint">서명을 받았어요. 나머지 서류도 준비하면 신청을 진행할 수 있어요.</p>` : '<p class="muted">준비가 끝난 서류는 체크해 주세요.</p>'}<button class="text-link" data-action="reset-demo">시연 처음부터 ↺</button></main>`;
   }
   function sentPage() {
@@ -211,20 +257,23 @@
     return `${header("서명 재요청 안내", "signature-status.html")}<main class="content">${eyebrow("재요청 안내", "orange")}<section class="hero"><h2>아직 남은 서류가 있어요.</h2><p>가족 서명이 완료되면 준비를 이어갈 수 있어요.</p></section><p class="hint" style="background:var(--peach);color:var(--orange)">한 번 더 안내하면 가족이 서명을 놓치지 않을 수 있어요.</p>${button("요청 안내문 다시 보내기", "resend")}<p class="feedback" role="status" id="reminder-feedback"></p></main>`;
   }
   let weekOffset = 0,
-    selectedDay = 18;
+    selectedDay = 18,
+    selectedStamp = new Date(2026, 8, 18).getTime();
+  const weekStart = () => new Date(2026, 8, 13 + weekOffset * 7);
   function schedule() {
-    return `${header("내 일정")}<main class="content"><section class="hero"><h3 style="margin-bottom:5px">잊지 않도록, 내 일정 알림</h3><p>2026년 9월 · 다가오는 일정을 확인해 보세요.</p></section><div class="calendar-head"><strong>2026년 9월</strong><div><button data-action="prev-week" aria-label="이전 주">‹</button><button data-action="next-week" aria-label="다음 주">›</button></div></div><div class="calendar">${["일", "월", "화", "수", "목", "금", "토"].map((t) => `<span>${t}</span>`).join("")}${Array.from(
+    return `${header("내 일정")}<main class="content"><section class="hero"><h3 style="margin-bottom:5px">잊지 않도록, 내 일정 알림</h3><p>2026년 9월 · 다가오는 일정을 확인해 보세요.</p></section><div class="calendar-head"><strong>${weekStart().getFullYear()}년 ${weekStart().getMonth() + 1}월</strong><div><button data-action="prev-week" aria-label="이전 주">‹</button><button data-action="next-week" aria-label="다음 주">›</button></div></div><div class="calendar">${["일", "월", "화", "수", "목", "금", "토"].map((t) => `<span>${t}</span>`).join("")}${Array.from(
       { length: 7 },
       (_, i) => {
-        const d = 13 + i + weekOffset * 7;
-        return `<button class="${d === selectedDay ? "active" : ""}" data-day="${d}">${d}<small>${d === 18 ? "오늘" : "·"}</small></button>`;
+        const date = new Date(2026, 8, 13 + i + weekOffset * 7),
+          d = date.getDate();
+        return `<button class="${date.getTime() === selectedStamp ? "active" : ""}" data-day="${d}" data-date="${date.getTime()}">${d}<small>${date.getTime() === new Date(2026, 8, 18).getTime() ? "오늘" : "·"}</small></button>`;
       },
     ).join(
       "",
-    )}</div><h3 id="selected-day">9월 ${selectedDay}일 일정</h3><div id="day-tasks">${selectedDay === 18 ? `${state.schedule.map((id) => `<a href="notice-detail.html?id=${id}">${todo(notices[id][0], "내가 추가한 공고 일정", false)}</a>`).join("")}${todo("가족 서명 확인", "수원시 청년 매입임대")}${todo("주민등록등본 준비", "발급해서 미리 준비해 두세요", false)}` : '<p class="empty">등록된 일정이 없어요.</p>'}</div><section class="panel warning">${eyebrow("놓치지 마세요", "orange")}<h3>수원시 청년 매입임대<br>서류 제출을 준비해요</h3>${link("공고 확인하기", "notice-detail.html", "secondary")}${link("준비할 서류 보기", "document-checklist.html", "secondary")}</section></main>`;
+    )}</div><h3 id="selected-day">${new Date(selectedStamp).getMonth() + 1}월 ${selectedDay}일 일정</h3><div id="day-tasks">${selectedStamp === new Date(2026, 8, 18).getTime() ? `${state.schedule.map((id) => `<a href="notice-detail.html?id=${id}">${todo(notices[id][0], "내가 추가한 공고 일정", false)}</a>`).join("")}${todo("가족 서명 확인", "수원시 청년 매입임대")}${todo("주민등록등본 준비", "발급해서 미리 준비해 두세요", false)}` : '<p class="empty">등록된 일정이 없어요.</p>'}</div><section class="panel warning">${eyebrow("놓치지 마세요", "orange")}<h3>수원시 청년 매입임대<br>서류 제출을 준비해요</h3>${link("공고 확인하기", "notice-detail.html", "secondary")}${link("준비할 서류 보기", "document-checklist.html", "secondary")}</section></main>`;
   }
   function application() {
-    return `${header("신청 현황", "mypage.html")}<main class="content">${badge("진행 중")}<h2 style="margin-top:22px">서류 심사가<br>진행 중이에요</h2><p class="muted">수원시 청년 매입임대</p><section class="panel soft"><ol class="step-list"><li><strong>서류 제출 완료</strong><small>필요한 서류를 모두 제출했어요.</small></li><li><strong>서류 심사 중</strong><small>제출 서류를 확인하고 있어요.</small></li><li><strong>결과 발표 예정</strong><small>심사 결과가 나오면 알려드릴게요.</small></li></ol></section><h3>제출한 서류</h3><a class="file" href="document-checklist.html">${icon("file.png", "figma")}가족관계증명서<span style="margin-left:auto;color:#777">확인 ›</span></a><p class="muted">결과 발표 전까지 제출한 서류를 확인할 수 있어요.</p>${link("내 신청 확인하기", "mypage.html")}</main>`;
+    return `${header("신청 현황", "mypage.html")}<main class="content">${badge("진행 중")}<h2 style="margin-top:22px">서류 심사가<br>진행 중이에요</h2><p class="muted">${activeNoticeTitle().split("<br>")[0]}</p><section class="panel soft"><ol class="step-list"><li><strong>서류 제출 완료</strong><small>필요한 서류를 모두 제출했어요.</small></li><li><strong>서류 심사 중</strong><small>제출 서류를 확인하고 있어요.</small></li><li><strong>결과 발표 예정</strong><small>심사 결과가 나오면 알려드릴게요.</small></li></ol></section><h3>제출한 서류</h3><a class="file" href="document-checklist.html">${icon("file.png", "figma")}가족관계증명서<span style="margin-left:auto;color:#777">확인 ›</span></a><p class="muted">결과 발표 전까지 제출한 서류를 확인할 수 있어요.</p>${link("내 신청 확인하기", "mypage.html")}</main>`;
   }
   let mapFilter = "match";
   function mapPage() {
@@ -237,7 +286,7 @@
       .join("")}</main>`;
   }
   function mypage() {
-    return `${header("마이페이지")}<main class="content"><section class="profile"><span class="avatar" aria-hidden="true">${icon("user.png", "figma")}</span><div><strong>도윤님</strong><br><a class="text-link" href="custom-conditions.html">내 조건 프로필 관리 ›</a></div></section><h3>신청 현황</h3><a class="panel soft" href="application-status.html" style="display:block">${eyebrow("수원시 청년 매입임대")}<h3>서류 심사 중 <span style="float:right;font-size:10px;color:#777">진행 현황 ›</span></h3><div class="progress"><i style="width:66%"></i></div><div class="row between"><small>서류 제출</small><small>심사 중</small><small>결과 발표</small></div><p style="color:#6b9b36;font-size:11px">✓ 제출한 서류를 확인하고 있어요.</p></a><h3>제출 서류함</h3><button class="select" data-action="files">${icon("file.png", "figma")}가족관계증명서 <span>⌄</span></button><div id="my-files" hidden><a class="file" href="document-checklist.html">서류 준비 현황 확인 ›</a></div><div style="height:80px"></div></main>`;
+    return `${header("마이페이지")}<main class="content"><section class="profile"><span class="avatar" aria-hidden="true">${icon("user.png", "figma")}</span><div><strong>도윤님</strong><br><a class="text-link" href="custom-conditions.html">내 조건 프로필 관리 ›</a></div></section><h3>신청 현황</h3><a class="panel soft" href="application-status.html" style="display:block">${eyebrow(activeNoticeTitle().split("<br>")[0])}<h3>서류 심사 중 <span style="float:right;font-size:10px;color:#777">진행 현황 ›</span></h3><div class="progress"><i style="width:66%"></i></div><div class="row between"><small>서류 제출</small><small>심사 중</small><small>결과 발표</small></div><p style="color:#6b9b36;font-size:11px">✓ 제출한 서류를 확인하고 있어요.</p></a><h3>제출 서류함</h3><button class="select" data-action="files">${icon("file.png", "figma")}가족관계증명서 <span>⌄</span></button><div id="my-files" hidden><a class="file" href="document-checklist.html">서류 준비 현황 확인 ›</a></div><div style="height:80px"></div></main>`;
   }
   const views = window.LH_SCREENS.map((screen) => [screen.title, screen.file]);
   function gallery() {
@@ -260,6 +309,10 @@
         .join(
           "",
         )}</section><section><h2>03 Layout & Shape</h2><h3>390px / 4 Columns</h3><p>좌우 여백 22px · 카드 간격 16px<br>헤더 높이 66px · 하단 메뉴 80px<br>버튼 높이 46px · 카드 모서리 20px</p><div class="chip-row"><span class="chip active">2px</span><span class="chip">4px</span><span class="chip">8px</span><span class="chip">16px</span></div><small>본문 → 카드 → 공통 푸터 → 하단 메뉴<br>바텀시트는 화면 하단에서 열립니다.</small></section><section><h2>04 State & Use</h2>${badge()} ${badge("완료", "green")} ${badge("가족 서명 필요", "orange")}<p>선택한 조건은 파란색<br>준비 완료는 초록색<br>대기·재요청은 주황색</p><h3>포트폴리오 안내</h3><small>실제 메시지 발송, 전자서명 인증, 청약 신청은 하지 않습니다. 상태는 현재 브라우저에만 저장됩니다.</small></section></div><section class="guide-components"><h3>공통 컴포넌트 · 버튼 / 상태 / 선택 / 하단 메뉴</h3><div class="row">${link("기본 버튼", "index.html")}${link("보조 버튼", "custom-conditions.html", "outline")}<button class="btn" disabled>비활성 버튼</button>${badge()}${badge("완료", "green")}${badge("가족 서명 필요", "orange")}<select class="select" aria-label="지역 예시"><option>경기도 · 수원시</option></select><label class="guide-check"><span class="check"><input type="checkbox" checked aria-label="선택 완료 예시"></span> 선택 완료</label></div><div class="nav-examples">${navItems.map(([r]) => nav(r)).join("")}</div>${footer()}<div class="sample-logo">${icon("logo.png", "header-icon")}</div></section></section><div class="gallery-heading"><div class="overview-links"><a href="index.html">홈에서 시작하기 ↗</a><a href="style-guide.html">스타일 가이드 ↗</a><a href="help.html">도움말 ↗</a></div><h2>01–23 · 기본 흐름에 적용한 화면</h2><p>기본 화면과 팝업·동의·입력·완료 상태까지 모두 코드로 구현했습니다.</p></div><section class="screen-grid">${views.map(([title, url], i) => `<article class="screen-card"><a href="${url}">${String(i + 1).padStart(2, "0")} · ${title} ↗</a><div class="screen-viewport"><iframe title="${title}" src="${url}${url.includes("?") ? "&" : "?"}gallery=1" loading="eager"></iframe></div></article>`).join("")}</section>`;
+    const interaction = document.createElement("div");
+    interaction.innerHTML =
+      '<div id="modal-root"></div><div id="toast" class="toast" role="status" hidden></div>';
+    document.body.append(interaction);
     const resize = () => {
       $$(".screen-viewport").forEach((el) => {
         const frame = el.firstElementChild;
@@ -485,6 +538,19 @@
   document.addEventListener("click", async (e) => {
     const el = e.target.closest("button,a");
     if (!el) return;
+    if (el.matches("[data-task]")) {
+      if (el.dataset.taskHref) {
+        location.href = el.dataset.taskHref;
+        return;
+      }
+      const checked = el.getAttribute("aria-pressed") !== "true";
+      if (taskDoc(el.dataset.task))
+        state.docs[taskDoc(el.dataset.task)] = checked;
+      else state.tasks[el.dataset.task] = checked;
+      save();
+      render();
+      return;
+    }
     if (el.matches("[data-choice]")) {
       state[el.dataset.choice] = el.textContent;
       save();
@@ -517,10 +583,13 @@
       const pressed = state.bookmarks.includes(n);
       el.setAttribute("aria-pressed", String(pressed));
       el.innerHTML = bookmarkIcon(pressed);
+      if (route === "custom-list" && listFilter === 2)
+        $("#notice-results").innerHTML = noticeCards();
       toast(pressed ? "관심 공고에 저장했어요." : "관심 공고에서 해제했어요.");
       return;
     }
     if (el.matches("[data-list-filter]")) {
+      listFilter = Number(el.dataset.listFilter);
       $$("[data-list-filter]").forEach((b) => {
         b.classList.toggle("active", b === el);
         b.setAttribute("aria-pressed", String(b === el));
@@ -541,6 +610,7 @@
     }
     if (el.matches("[data-day]")) {
       selectedDay = Number(el.dataset.day);
+      selectedStamp = Number(el.dataset.date);
       render();
       return;
     }
@@ -632,9 +702,13 @@
           consent: false,
           draftImage: "",
           image: "",
-          consent: false,
-          draftImage: "",
           bank: false,
+          docs: {
+            주민등록등본: true,
+            가족관계증명서: true,
+            "소득 증빙 서류": true,
+          },
+          tasks: {},
         });
         save();
         location.href = "document-checklist.html";
@@ -643,26 +717,28 @@
         location.href = "signature-share.html?resend=1";
         break;
       case "remaining":
-        if (state.bank) {
+        if (state.bank && Object.values(state.docs).every(Boolean)) {
           location.href = "application-status.html";
         } else {
-          toast("통장 사본을 준비한 뒤 체크해 주세요.");
-          $("#bank-copy").focus();
+          toast("아직 준비하지 않은 서류를 확인하고 체크해 주세요.");
+          const pending = $(
+            "[data-doc]:not(:checked),#bank-copy:not(:checked)",
+          );
+          pending?.scrollIntoView({ block: "center" });
+          pending?.focus();
         }
         break;
       case "prev-week":
-        if (weekOffset > -1) {
-          weekOffset--;
-          selectedDay = 13 + weekOffset * 7;
-          render();
-        } else toast("이전 주 일정이 없어요.");
+        weekOffset--;
+        selectedStamp = weekStart().getTime();
+        selectedDay = weekStart().getDate();
+        render();
         break;
       case "next-week":
-        if (weekOffset < 1) {
-          weekOffset++;
-          selectedDay = 13 + weekOffset * 7;
-          render();
-        } else toast("다음 주 일정이 없어요.");
+        weekOffset++;
+        selectedStamp = weekStart().getTime();
+        selectedDay = weekStart().getDate();
+        render();
         break;
       case "add-schedule":
         const id = Math.max(0, Math.min(2, Number(params.get("id")) || 0));
@@ -674,16 +750,20 @@
         $("#my-files").hidden = !$("#my-files").hidden;
         el.setAttribute("aria-expanded", String(!$("#my-files").hidden));
         break;
-      case "copy-link":
+      case "copy-link": {
+        const url = new URL("signature-request.html", location.href).href;
+        let copied = false;
         try {
-          await navigator.clipboard.writeText(
-            new URL("signature-request.html", location.href).href,
-          );
-          toast("서명 확인 링크를 복사했어요.");
-        } catch (_) {
-          toast("이 브라우저에서 링크 복사가 지원되지 않아요.");
-        }
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch (_) {}
+        openSheet(
+          "서명 확인 링크",
+          `<p>${copied ? "링크를 복사했어요." : "아래 링크를 선택해 복사하거나 바로 열어볼 수 있어요."}</p><label for="share-link">서명 확인 주소</label><input class="search-input" id="share-link" type="text" readonly value="${escape(url)}">${link("가족 서명 화면 열어보기", "signature-request.html")}${link("요청 화면으로 돌아가기", "signature-share.html", "secondary")}`,
+        );
+        $("#share-link").select();
         break;
+      }
       case "privacy":
         openSheet(
           "개인정보 안내",
@@ -708,6 +788,11 @@
         break;
       case "search-submit": {
         const q = $("#search-query").value.trim();
+        if (!q) {
+          toast("검색어를 입력해 주세요.");
+          $("#search-query").focus();
+          break;
+        }
         const found = notices.findIndex((n) => (n[0] + n[1]).includes(q));
         if (found >= 0) location.href = `notice-detail.html?id=${found}`;
         else toast("검색 결과가 없어요. 지역 이름을 확인해 주세요.");
@@ -716,6 +801,11 @@
     }
   });
   document.addEventListener("change", (e) => {
+    if (e.target.matches("[data-doc]")) {
+      state.docs[e.target.dataset.doc] = e.target.checked;
+      save();
+      render();
+    }
     if (e.target.id === "consent") {
       state.consent = e.target.checked;
       save();
@@ -733,6 +823,11 @@
     if (e.target.classList.contains("overlay")) closeSheet();
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.id === "search-query") {
+      e.preventDefault();
+      $('[data-action="search-submit"]')?.click();
+      return;
+    }
     const sheet = $(".sheet");
     if (!sheet) return;
     if (e.key === "Escape") {

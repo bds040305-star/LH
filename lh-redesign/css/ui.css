@@ -1385,3 +1385,29 @@ small,
   background: url("../images/figma/checkbox-checked.png") center/contain
     no-repeat;
 }
+
+button.check {
+  cursor: pointer;
+  margin-top: 2px;
+}
+button.check:focus-visible {
+  outline: 3px solid #66a9e4;
+  outline-offset: 3px;
+}
+.task > a {
+  display: block;
+  flex: 1;
+}
+.task > a:hover strong {
+  text-decoration: underline;
+}
+.doc-item:has(input) {
+  cursor: pointer;
+}
+.stat:focus-visible {
+  outline: 3px solid #66a9e4;
+  outline-offset: 3px;
+}
+.stat:hover {
+  box-shadow: inset 0 0 0 1px #0066b3;
+}

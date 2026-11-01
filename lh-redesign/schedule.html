@@ -32,33 +32,52 @@
           <div class="calendar">
             <span>일</span><span>월</span><span>화</span><span>수</span
             ><span>목</span><span>금</span><span>토</span
-            ><button class="" data-day="13">13<small>·</small></button
-            ><button class="" data-day="14">14<small>·</small></button
-            ><button class="" data-day="15">15<small>·</small></button
-            ><button class="" data-day="16">16<small>·</small></button
-            ><button class="" data-day="17">17<small>·</small></button
-            ><button class="active" data-day="18">18<small>오늘</small></button
-            ><button class="" data-day="19">19<small>·</small></button>
+            ><button class="" data-day="13" data-date="1789257600000">
+              13<small>·</small></button
+            ><button class="" data-day="14" data-date="1789344000000">
+              14<small>·</small></button
+            ><button class="" data-day="15" data-date="1789430400000">
+              15<small>·</small></button
+            ><button class="" data-day="16" data-date="1789516800000">
+              16<small>·</small></button
+            ><button class="" data-day="17" data-date="1789603200000">
+              17<small>·</small></button
+            ><button class="active" data-day="18" data-date="1789689600000">
+              18<small>오늘</small></button
+            ><button class="" data-day="19" data-date="1789776000000">
+              19<small>·</small>
+            </button>
           </div>
           <h3 id="selected-day">9월 18일 일정</h3>
           <div id="day-tasks">
             <div class="task">
-              <span class="check done" aria-hidden="true"
-                ><img src="./images/figma/checkbox-checked.png" alt=""
-              /></span>
-              <div>
-                <strong>가족 서명 확인</strong>
-                <p>수원시 청년 매입임대</p>
-              </div>
+              <button
+                class="check done"
+                type="button"
+                data-task="가족 서명 확인"
+                data-task-href="signature-status.html"
+                aria-label="가족 서명 확인 완료 표시"
+                aria-pressed="true"
+              >
+                <img src="./images/figma/checkbox-checked.png" alt="" /></button
+              ><a href="signature-status.html"
+                ><strong>가족 서명 확인</strong>
+                <p>수원시 청년 매입임대</p></a
+              >
             </div>
             <div class="task">
-              <span class="check" aria-hidden="true"
-                ><img src="./images/figma/checkbox-empty.png" alt=""
-              /></span>
-              <div>
-                <strong>주민등록등본 준비</strong>
-                <p>발급해서 미리 준비해 두세요</p>
-              </div>
+              <button
+                class="check done"
+                type="button"
+                data-task="주민등록등본 준비"
+                aria-label="주민등록등본 준비 완료 표시"
+                aria-pressed="true"
+              >
+                <img src="./images/figma/checkbox-checked.png" alt="" /></button
+              ><a href="document-checklist.html"
+                ><strong>주민등록등본 준비</strong>
+                <p>발급해서 미리 준비해 두세요</p></a
+              >
             </div>
           </div>
           <section class="panel warning">

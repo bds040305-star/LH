@@ -12,8 +12,13 @@ test_11_search_and_help (test_browser.BrowserTests.test_11_search_and_help) ... 
 test_12_all_standalone_links_resolve (test_browser.BrowserTests.test_12_all_standalone_links_resolve) ... ok
 test_13_style_guide_and_local_font (test_browser.BrowserTests.test_13_style_guide_and_local_font) ... ok
 test_14_map_region_returns_to_map_and_notice_is_preserved (test_browser.BrowserTests.test_14_map_region_returns_to_map_and_notice_is_preserved) ... ok
+test_15_preparation_checks_are_editable_and_persist (test_browser.BrowserTests.test_15_preparation_checks_are_editable_and_persist) ... ok
+test_16_home_tasks_stats_and_bookmark_removal (test_browser.BrowserTests.test_16_home_tasks_stats_and_bookmark_removal) ... ok
+test_17_auxiliary_buttons_and_clipboard_fallback (test_browser.BrowserTests.test_17_auxiliary_buttons_and_clipboard_fallback) ... ok
+test_18_calendar_controls_cross_month_boundaries (test_browser.BrowserTests.test_18_calendar_controls_cross_month_boundaries) ... ok
+test_19_region_confirm_all_choices_and_map_toggle (test_browser.BrowserTests.test_19_region_confirm_all_choices_and_map_toggle) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 63.354s
+Ran 19 tests in 72.941s
 
 OK
