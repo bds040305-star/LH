@@ -1,52 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LH 청약플러스 | 서류 준비 체크리스트</title>
-  <link rel="stylesheet" href="./css/common.css">
-  <link rel="stylesheet" href="./css/header.css">
-  <link rel="stylesheet" href="./css/footer.css">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/mockup-screen.css">
-</head>
-<body>
-<div class="mobile-app">
-  <header class="page-title-header">
-    <a class="back-button" href="notice-detail.html" aria-label="공고 상세로 돌아가기">‹</a>
-    <h1>서류 준비 체크리스트</h1>
-  </header>
-  <main class="mock-main" data-mock-page="checklist">
-    <div class="mock-intro-line"><span class="eyebrow">준비 중인 공고</span><button type="button" class="mock-reset" id="mock-reset">시연 처음부터 ↺</button></div>
-    <h2 class="mock-page-heading">수원시 청년 매입임대<br>예비입주자</h2>
-    <section class="mock-card" aria-label="준비 서류 목록">
-      <div class="mock-progress"><div class="mock-progress-line"><i id="mock-progress-fill"></i></div><span><b id="mock-progress-num">3</b> / 5 준비 완료</span></div>
-      <ul class="mock-docs">
-        <li class="done"><i class="mock-check" aria-hidden="true">✓</i><span>주민등록등본</span><em>완료</em></li>
-        <li class="done"><i class="mock-check" aria-hidden="true">✓</i><span>가족관계증명서</span><em>완료</em></li>
-        <li class="done"><i class="mock-check" aria-hidden="true">✓</i><span>소득 증빙 서류</span><em>완료</em></li>
-        <li class="mock-need" id="mock-sign-row"><div class="mock-need-top"><i class="mock-check" id="mock-sign-check" aria-hidden="true"></i><span>개인정보 수집·이용 동의서</span><em id="mock-sign-status">가족 서명 필요</em></div>
-          <div class="mock-need-content"><button class="primary-button" type="button" id="mock-request">서명 요청 보내기</button><a id="mock-go-family" class="mock-family-link" href="signature-request.html" hidden>가족에게 도착한 메시지·서명 화면 확인하기 →</a>
-          <div class="mock-track" id="mock-track" hidden><p id="mock-track-request">○ 요청함</p><p id="mock-track-open">○ 링크 열림</p><p id="mock-track-sign">○ 서명 완료</p></div>
-          <div id="mock-received" hidden><small>받은 서명</small><img id="mock-received-img" alt="가족이 남긴 서명 미리보기"></div></div></li>
-        <li><i class="mock-check" aria-hidden="true"></i><span>통장 사본</span><em>준비 전</em></li>
-      </ul>
-    </section>
-    <p class="mock-disclaimer">본 화면은 포트폴리오 시연용으로 실제 서류를 제출하지 않습니다.</p>
-  </main>
-  <div id="mock-share" class="mock-sheet-backdrop" hidden>
-    <section class="mock-sheet bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="mock-sheet-title">
-      <div class="drag-handle"></div>
-      <div class="mock-sheet-heading"><h2 id="mock-sheet-title">서명 요청 보내기</h2><button type="button" class="sheet-close" id="mock-close" aria-label="닫기">×</button></div>
-      <p class="mock-muted">개인정보 수집·이용 동의서 · 가족 서명 1건</p>
-      <div class="mock-methods"><button class="selected" type="button" data-method="카카오톡">카카오톡</button><button type="button" data-method="문자">문자</button></div>
-      <div class="mock-message"><small>요청 메시지 미리보기</small><p>[LH청약플러스] 신청자가 서류 서명을 요청했어요. 아래 링크에서 내용을 확인하고 서명해 주세요.</p><small>앱 설치 없이 링크에서 확인할 수 있어요.</small></div>
-      <button type="button" class="primary-button" id="mock-send">카카오톡으로 보내기</button>
-    </section>
-  </div>
-  <div id="footer"></div>
-</div>
-<script src="./js/footer.js"></script>
-<script src="./js/mockup-screen.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 서류 준비" />
+    <title>LH 청약플러스 · 서류 준비</title>
+    <link rel="stylesheet" href="./css/ui.css?v=20261102-root" />
+    <script src="./js/screen-registry.js?v=20261102-root" defer></script>
+    <script src="./js/app.js?v=20261102-root" defer></script>
+  </head>
+  <body data-page="document-checklist" data-view="">
+    <div id="app">
+      <div class="app">
+        <header class="header">
+          <a href="notice-detail.html" class="back" aria-label="이전 화면">‹</a>
+          <h1>서류 준비</h1>
+        </header>
+        <main class="content">
+          <span class="eyebrow">준비 중인 공고</span>
+          <h2>수원시 청년 매입임대<br />예비입주자 모집</h2>
+          <div class="progress"><i style="width: 60%"></i></div>
+          <p class="progress-label">3 / 5 준비 완료</p>
+          <div class="doc-list">
+            <label class="doc-item"
+              ><span class="check"
+                ><input
+                  type="checkbox"
+                  data-doc="주민등록등본"
+                  aria-label="주민등록등본 준비 완료"
+                  checked="" /></span
+              ><span
+                ><strong>주민등록등본</strong
+                ><small class="done-text">준비 완료</small></span
+              ></label
+            ><label class="doc-item"
+              ><span class="check"
+                ><input
+                  type="checkbox"
+                  data-doc="가족관계증명서"
+                  aria-label="가족관계증명서 준비 완료"
+                  checked="" /></span
+              ><span
+                ><strong>가족관계증명서</strong
+                ><small class="done-text">준비 완료</small></span
+              ></label
+            ><label class="doc-item"
+              ><span class="check"
+                ><input
+                  type="checkbox"
+                  data-doc="소득 증빙 서류"
+                  aria-label="소득 증빙 서류 준비 완료"
+                  checked="" /></span
+              ><span
+                ><strong>소득 증빙 서류</strong
+                ><small class="done-text">준비 완료</small></span
+              ></label
+            >
+          </div>
+          <section class="signature-need">
+            <span class="eyebrow orange">가족 서명 필요</span>
+            <h3>개인정보 수집·이용 동의서</h3>
+            <p>
+              가족에게 서명을 요청해 주세요.<br />앱 설치 없이 링크에서 서명할
+              수 있어요.
+            </p>
+            <button type="button" class="btn" data-action="share">
+              가족에게 서명 요청
+            </button>
+          </section>
+          <label class="doc-item"
+            ><span class="check"
+              ><input
+                type="checkbox"
+                id="bank-copy"
+                aria-label="통장 사본 준비 완료" /></span
+            ><span
+              ><strong>통장 사본</strong><small>준비 전</small></span
+            ></label
+          >
+          <p class="muted">준비가 끝난 서류는 체크해 주세요.</p>
+          <button class="text-link" data-action="reset-demo">
+            시연 처음부터 ↺
+          </button>
+        </main>
+        <footer class="footer">
+          <div class="footer-top">
+            <img
+              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+            /><img
+              src="./images/footer-icon/한국토지주택공사.png"
+              alt="한국토지주택공사"
+            />
+          </div>
+          <p>
+            52852 경상남도 진주시 충의로 19 (충무공동) ·
+            <button data-action="privacy">개인정보 처리방침</button
+            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+          </p>
+        </footer>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html"
+            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
+          ><a href="custom-list.html" class="active" aria-current="page"
+            ><img src="./images/figma/nav-file.png" alt="" /><span
+              >맞춤공고</span
+            ></a
+          ><a href="schedule.html"
+            ><img src="./images/figma/nav-calendar.png" alt="" /><span
+              >내 일정</span
+            ></a
+          ><a href="estate-map.html"
+            ><img src="./images/figma/nav-map.png" alt="" /><span
+              >부동산 맵</span
+            ></a
+          ><a href="mypage.html"
+            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
+          >
+        </nav>
+        <div id="modal-root"></div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
 </html>

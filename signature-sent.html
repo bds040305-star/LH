@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 요청 메시지" />
+    <title>LH 청약플러스 · 요청 메시지</title>
+    <link rel="stylesheet" href="./css/ui.css?v=20261102-root" />
+    <script src="./js/screen-registry.js?v=20261102-root" defer></script>
+    <script src="./js/app.js?v=20261102-root" defer></script>
+  </head>
+  <body data-page="signature-sent" data-view="">
+    <div id="app">
+      <div class="app">
+        <header class="header">
+          <a href="document-checklist.html" class="back" aria-label="이전 화면"
+            >‹</a
+          >
+          <h1>서명 요청 현황</h1>
+        </header>
+        <main class="content">
+          <section class="hero">
+            <h2>서명 요청이 도착했어요</h2>
+            <p>가족에게 서명 요청을 보냈어요.</p>
+          </section>
+          <p>
+            LH청약플러스<br />도윤님이 서류 서명을 요청했어요. 내용을 확인하고
+            서명을 남겨 주세요.
+          </p>
+          <a class="btn" href="signature-request.html">서류 확인하기</a
+          ><small>메시지는 이 브라우저 안에서만 시연됩니다.</small>
+          <p class="hint">서명은 제출 전에 내용을 확인한 후 진행해 주세요.</p>
+          <a class="btn secondary" href="signature-status.html"
+            >서류 준비로 돌아가기</a
+          >
+        </main>
+        <footer class="footer">
+          <div class="footer-top">
+            <img
+              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+            /><img
+              src="./images/footer-icon/한국토지주택공사.png"
+              alt="한국토지주택공사"
+            />
+          </div>
+          <p>
+            52852 경상남도 진주시 충의로 19 (충무공동) ·
+            <button data-action="privacy">개인정보 처리방침</button
+            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+          </p>
+        </footer>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html"
+            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
+          ><a href="custom-list.html" class="active" aria-current="page"
+            ><img src="./images/figma/nav-file.png" alt="" /><span
+              >맞춤공고</span
+            ></a
+          ><a href="schedule.html"
+            ><img src="./images/figma/nav-calendar.png" alt="" /><span
+              >내 일정</span
+            ></a
+          ><a href="estate-map.html"
+            ><img src="./images/figma/nav-map.png" alt="" /><span
+              >부동산 맵</span
+            ></a
+          ><a href="mypage.html"
+            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
+          >
+        </nav>
+        <div id="modal-root"></div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
+</html>

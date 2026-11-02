@@ -1,66 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>신청 현황</title>
-    <link rel="stylesheet" href="./css/common.css">
-    <link rel="stylesheet" href="./css/header.css">
-    <link rel="stylesheet" href="./css/footer.css">
-    <link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-<div class="mobile-app">
-    <header class="page-title-header">
-        <a href="index.html" class="back-button">‹</a>
-        <h1>신청 현황</h1>
-    </header>
-
-    <main>
-        <section class="application-card">
-            <span class="eyebrow">내 신청</span>
-            <span class="status-badge" style="float:right;min-height:20px;font-size:7px;">진행 중</span>
-            <p class="application-sub">수시형 청년 매입임대</p>
-            <h2>서류 심사 중</h2>
-
-            <div class="application-stepbar">
-                <span class="done"></span>
-                <span class="done"></span>
-                <span></span>
-            </div>
-
-            <div class="application-stepnames">
-                <span class="active">서류 제출</span>
-                <span class="active">심사 중</span>
-                <span>결과 발표</span>
-            </div>
-        </section>
-
-        <h2 class="file-title">제출 서류함</h2>
-
-        <div class="file-box">
-            <span class="media-slot icon-slot"></span>
-            가족관계증명서.pdf
-            <span class="download"><img src="https://bds040305-star.github.io/LH/images/icon/down-arrow.svg" alt=""></span>
-        </div>
-
-        <div class="application-alert">
-            <strong>심사 결과가 나오면 알려드릴게요</strong>
-            <small>알림 설정됨</small>
-        </div>
-
-        <div style="padding:0 16px 24px;">
-            <a href="signature-request.html" class="primary-button" id="signature-status-link">가족 서명 요청 확인</a>
-        </div>
-    </main>
-
-    <div id="footer"></div>
-</div>
-
-    <script src="https://bds040305-star.github.io/LH/js/app.js"></script>
-    <script src="./js/signature-status.js" defer></script>
-    <script src="https://bds040305-star.github.io/LH/js/header.js"></script>
-    <script src="https://bds040305-star.github.io/LH/js/footer.js"></script>
-
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 신청 현황" />
+    <title>LH 청약플러스 · 신청 현황</title>
+    <link rel="stylesheet" href="./css/ui.css?v=20261102-root" />
+    <script src="./js/screen-registry.js?v=20261102-root" defer></script>
+    <script src="./js/app.js?v=20261102-root" defer></script>
+  </head>
+  <body data-page="application-status" data-view="">
+    <div id="app">
+      <div class="app">
+        <header class="header">
+          <a href="mypage.html" class="back" aria-label="이전 화면">‹</a>
+          <h1>신청 현황</h1>
+        </header>
+        <main class="content">
+          <span class="badge">진행 중</span>
+          <h2 style="margin-top: 22px">서류 심사가<br />진행 중이에요</h2>
+          <p class="muted">수원시 청년 매입임대</p>
+          <section class="panel soft">
+            <ol class="step-list">
+              <li>
+                <strong>서류 제출 완료</strong
+                ><small>필요한 서류를 모두 제출했어요.</small>
+              </li>
+              <li>
+                <strong>서류 심사 중</strong
+                ><small>제출 서류를 확인하고 있어요.</small>
+              </li>
+              <li>
+                <strong>결과 발표 예정</strong
+                ><small>심사 결과가 나오면 알려드릴게요.</small>
+              </li>
+            </ol>
+          </section>
+          <h3>제출한 서류</h3>
+          <a class="file" href="document-checklist.html"
+            ><img src="./images/figma/file.png" alt="" />가족관계증명서<span
+              style="margin-left: auto; color: #777"
+              >확인 ›</span
+            ></a
+          >
+          <p class="muted">결과 발표 전까지 제출한 서류를 확인할 수 있어요.</p>
+          <a class="btn" href="mypage.html">내 신청 확인하기</a>
+        </main>
+        <footer class="footer">
+          <div class="footer-top">
+            <img
+              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+            /><img
+              src="./images/footer-icon/한국토지주택공사.png"
+              alt="한국토지주택공사"
+            />
+          </div>
+          <p>
+            52852 경상남도 진주시 충의로 19 (충무공동) ·
+            <button data-action="privacy">개인정보 처리방침</button
+            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+          </p>
+        </footer>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html"
+            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
+          ><a href="custom-list.html"
+            ><img src="./images/figma/nav-file.png" alt="" /><span
+              >맞춤공고</span
+            ></a
+          ><a href="schedule.html"
+            ><img src="./images/figma/nav-calendar.png" alt="" /><span
+              >내 일정</span
+            ></a
+          ><a href="estate-map.html"
+            ><img src="./images/figma/nav-map.png" alt="" /><span
+              >부동산 맵</span
+            ></a
+          ><a href="mypage.html" class="active" aria-current="page"
+            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
+          >
+        </nav>
+        <div id="modal-root"></div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
 </html>

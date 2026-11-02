@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 소득 기준 안내" />
+    <title>LH 청약플러스 · 소득 기준 안내</title>
+    <link rel="stylesheet" href="./css/ui.css?v=20261102-root" />
+    <script src="./js/screen-registry.js?v=20261102-root" defer></script>
+    <script src="./js/app.js?v=20261102-root" defer></script>
+  </head>
+  <body data-page="custom-conditions" data-view="income">
+    <div id="app">
+      <div class="app">
+        <header class="header">
+          <a href="index.html" class="back" aria-label="이전 화면">‹</a>
+          <h1>맞춤 조건 설정</h1>
+          <button class="side" data-action="reset-conditions">초기화 ›</button>
+        </header>
+        <main class="content">
+          <section class="hero">
+            <h2>나에게 맞는 공고만<br />골라볼게요</h2>
+            <p>조건은 언제든 변경할 수 있어요.</p>
+          </section>
+          <div class="progress"><i style="width: 25%"></i></div>
+          <p class="progress-label">1 / 4 조건 설정</p>
+          <section class="condition">
+            <h3>지역</h3>
+            <button class="select" data-action="region">
+              <span id="selected-region">지역을 선택해 주세요</span
+              ><span>⌄</span>
+            </button>
+          </section>
+          <section class="condition">
+            <h3>임대 유형</h3>
+            <div class="chip-row">
+              <button class="chip" data-choice="rent" aria-pressed="false">
+                전세임대</button
+              ><button
+                class="chip active"
+                data-choice="rent"
+                aria-pressed="true"
+              >
+                매입임대</button
+              ><button class="chip" data-choice="rent" aria-pressed="false">
+                분양
+              </button>
+            </div>
+          </section>
+          <section class="condition">
+            <h3>세대 구성</h3>
+            <div class="chip-row">
+              <button class="chip" data-choice="household" aria-pressed="false">
+                한부모 가정</button
+              ><button
+                class="chip"
+                data-choice="household"
+                aria-pressed="false"
+              >
+                청년 1인</button
+              ><button
+                class="chip"
+                data-choice="household"
+                aria-pressed="false"
+              >
+                신혼부부
+              </button>
+            </div>
+          </section>
+          <section class="condition">
+            <div class="row between">
+              <h3>소득분위</h3>
+              <button
+                class="text-link"
+                data-action="income"
+                aria-label="소득 기준 안내"
+              >
+                ⓘ
+              </button>
+            </div>
+            <div class="row between">
+              <small>모르면 자동 확인하기</small
+              ><button
+                class="switch"
+                role="switch"
+                aria-label="소득 자동 확인"
+                aria-checked="false"
+                data-action="income-toggle"
+              ></button>
+            </div>
+          </section>
+          <p class="hint">
+            조건을 모두 모르셔도 괜찮아요.<br />선택한 조건으로 맞는 공고를 먼저
+            보여드릴게요.
+          </p>
+          <button type="button" class="btn" data-action="save-conditions">
+            조건 저장하고 공고 보기
+          </button>
+        </main>
+        <footer class="footer">
+          <div class="footer-top">
+            <img
+              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+            /><img
+              src="./images/footer-icon/한국토지주택공사.png"
+              alt="한국토지주택공사"
+            />
+          </div>
+          <p>
+            52852 경상남도 진주시 충의로 19 (충무공동) ·
+            <button data-action="privacy">개인정보 처리방침</button
+            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+          </p>
+        </footer>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="index.html"
+            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
+          ><a href="custom-list.html" class="active" aria-current="page"
+            ><img src="./images/figma/nav-file.png" alt="" /><span
+              >맞춤공고</span
+            ></a
+          ><a href="schedule.html"
+            ><img src="./images/figma/nav-calendar.png" alt="" /><span
+              >내 일정</span
+            ></a
+          ><a href="estate-map.html"
+            ><img src="./images/figma/nav-map.png" alt="" /><span
+              >부동산 맵</span
+            ></a
+          ><a href="mypage.html"
+            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
+          >
+        </nav>
+        <div id="modal-root">
+          <div class="overlay">
+            <section
+              class="sheet"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sheet-title"
+              tabindex="-1"
+            >
+              <div class="handle"></div>
+              <div class="row between">
+                <h2 id="sheet-title">소득 기준 확인</h2>
+                <button class="close" data-action="close" aria-label="닫기">
+                  <img src="./images/figma/close.png" alt="" />
+                </button>
+              </div>
+              <h3 style="margin-top: 24px">잘 모르셔도 괜찮아요</h3>
+              <p>
+                가구원 수와 소득에 따라 확인해야 할 기준이 달라요.<br />정확한
+                기준은 공고문에서 확인할 수 있어요.
+              </p>
+              <p class="hint">
+                공고를 먼저 확인하고 필요한 조건을 함께 준비해요.
+              </p>
+              <button type="button" class="btn" data-action="close">
+                확인했어요
+              </button>
+            </section>
+          </div>
+        </div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
+</html>

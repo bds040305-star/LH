@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0066b3" />
+    <meta name="description" content="LH 청약플러스 · 스타일 가이드" />
+    <title>LH 청약플러스 · 스타일 가이드</title>
+    <link rel="stylesheet" href="./css/ui.css?v=20261102-root" />
+    <script src="./js/screen-registry.js?v=20261102-root" defer></script>
+    <script src="./js/app.js?v=20261102-root" defer></script>
+  </head>
+  <body data-page="style-guide" data-view="">
+    <div id="app">
+      <section class="guide">
+        <h1>LH 청약플러스 · UI 기준 정비</h1>
+        <p class="muted">
+          첨부 화면을 기준으로 구성한 디자인 시스템과 전체 화면 · 각 화면 제목을
+          누르면 직접 사용할 수 있습니다.
+        </p>
+        <div class="guide-grid">
+          <section>
+            <h2>01 Typography</h2>
+            <small>체계적인 위계와 읽기 쉬운 한글</small>
+            <h2 style="font-size: 28px">28 / Bold · 페이지 제목</h2>
+            <h2>24 / Bold · 섹션 제목</h2>
+            <h3>19 / Bold · 카드 제목</h3>
+            <p>17 / Bold · 본문 강조</p>
+            <p>15 / Regular · 일반 본문</p>
+            <small>11 / Regular · 안내 문구</small>
+          </section>
+          <section>
+            <h2>02 Color</h2>
+            <div class="swatch">
+              <i style="background: #0066b3"></i>#0066B3 기본 버튼 · 주요 액션
+            </div>
+            <div class="swatch">
+              <i style="background: #84c814"></i>#84C814 완료 · 체크
+            </div>
+            <div class="swatch">
+              <i style="background: #171717"></i>#171717 제목 · 본문
+            </div>
+            <div class="swatch">
+              <i style="background: #777777"></i>#777777 보조 문구
+            </div>
+            <div class="swatch">
+              <i style="background: #eef5fc"></i>#EEF5FC 정보 배경
+            </div>
+            <div class="swatch">
+              <i style="background: #edf5e8"></i>#EDF5E8 안내 · 완료 배경
+            </div>
+            <div class="swatch">
+              <i style="background: #fff6ea"></i>#FFF6EA 주의 · 재요청 배경
+            </div>
+          </section>
+          <section>
+            <h2>03 Layout &amp; Shape</h2>
+            <h3>390px / 4 Columns</h3>
+            <p>
+              좌우 여백 22px · 카드 간격 16px<br />헤더 높이 66px · 하단 메뉴
+              80px<br />버튼 높이 46px · 카드 모서리 20px
+            </p>
+            <div class="chip-row">
+              <span class="chip active">2px</span><span class="chip">4px</span
+              ><span class="chip">8px</span><span class="chip">16px</span>
+            </div>
+            <small
+              >본문 → 카드 → 공통 푸터 → 하단 메뉴<br />바텀시트는 화면 하단에서
+              열립니다.</small
+            >
+          </section>
+          <section>
+            <h2>04 State &amp; Use</h2>
+            <span class="badge">접수 중</span>
+            <span class="badge green">완료</span>
+            <span class="badge orange">가족 서명 필요</span>
+            <p>
+              선택한 조건은 파란색<br />준비 완료는 초록색<br />대기·재요청은
+              주황색
+            </p>
+            <h3>포트폴리오 안내</h3>
+            <small
+              >실제 메시지 발송, 전자서명 인증, 청약 신청은 하지 않습니다.
+              상태는 현재 브라우저에만 저장됩니다.</small
+            >
+          </section>
+        </div>
+        <section class="guide-components">
+          <h3>공통 컴포넌트 · 버튼 / 상태 / 선택 / 하단 메뉴</h3>
+          <div class="row">
+            <a class="btn" href="index.html">기본 버튼</a
+            ><a class="btn outline" href="custom-conditions.html">보조 버튼</a
+            ><button class="btn" disabled="">비활성 버튼</button
+            ><span class="badge">접수 중</span
+            ><span class="badge green">완료</span
+            ><span class="badge orange">가족 서명 필요</span
+            ><select class="select" aria-label="지역 예시">
+              <option>경기도 · 수원시</option></select
+            ><label class="guide-check"
+              ><span class="check"
+                ><input type="checkbox" checked="" aria-label="선택 완료 예시"
+              /></span>
+              선택 완료</label
+            >
+          </div>
+          <div class="nav-examples">
+            <nav class="nav" aria-label="주요 메뉴">
+              <a href="index.html" class="active" aria-current="page"
+                ><img src="./images/figma/nav-home.png" alt="" /><span
+                  >홈</span
+                ></a
+              ><a href="custom-list.html"
+                ><img src="./images/figma/nav-file.png" alt="" /><span
+                  >맞춤공고</span
+                ></a
+              ><a href="schedule.html"
+                ><img src="./images/figma/nav-calendar.png" alt="" /><span
+                  >내 일정</span
+                ></a
+              ><a href="estate-map.html"
+                ><img src="./images/figma/nav-map.png" alt="" /><span
+                  >부동산 맵</span
+                ></a
+              ><a href="mypage.html"
+                ><img src="./images/figma/nav-user.png" alt="" /><span
+                  >MY</span
+                ></a
+              >
+            </nav>
+            <nav class="nav" aria-label="주요 메뉴">
+              <a href="index.html"
+                ><img src="./images/figma/nav-home.png" alt="" /><span
+                  >홈</span
+                ></a
+              ><a href="custom-list.html" class="active" aria-current="page"
+                ><img src="./images/figma/nav-file.png" alt="" /><span
+                  >맞춤공고</span
+                ></a
+              ><a href="schedule.html"
+                ><img src="./images/figma/nav-calendar.png" alt="" /><span
+                  >내 일정</span
+                ></a
+              ><a href="estate-map.html"
+                ><img src="./images/figma/nav-map.png" alt="" /><span
+                  >부동산 맵</span
+                ></a
+              ><a href="mypage.html"
+                ><img src="./images/figma/nav-user.png" alt="" /><span
+                  >MY</span
+                ></a
+              >
+            </nav>
+            <nav class="nav" aria-label="주요 메뉴">
+              <a href="index.html"
+                ><img src="./images/figma/nav-home.png" alt="" /><span
+                  >홈</span
+                ></a
+              ><a href="custom-list.html"
+                ><img src="./images/figma/nav-file.png" alt="" /><span
+                  >맞춤공고</span
+                ></a
+              ><a href="schedule.html" class="active" aria-current="page"
+                ><img src="./images/figma/nav-calendar.png" alt="" /><span
+                  >내 일정</span
+                ></a
+              ><a href="estate-map.html"
+                ><img src="./images/figma/nav-map.png" alt="" /><span
+                  >부동산 맵</span
+                ></a
+              ><a href="mypage.html"
+                ><img src="./images/figma/nav-user.png" alt="" /><span
+                  >MY</span
+                ></a
+              >
+            </nav>
+            <nav class="nav" aria-label="주요 메뉴">
+              <a href="index.html"
+                ><img src="./images/figma/nav-home.png" alt="" /><span
+                  >홈</span
+                ></a
+              ><a href="custom-list.html"
+                ><img src="./images/figma/nav-file.png" alt="" /><span
+                  >맞춤공고</span
+                ></a
+              ><a href="schedule.html"
+                ><img src="./images/figma/nav-calendar.png" alt="" /><span
+                  >내 일정</span
+                ></a
+              ><a href="estate-map.html" class="active" aria-current="page"
+                ><img src="./images/figma/nav-map.png" alt="" /><span
+                  >부동산 맵</span
+                ></a
+              ><a href="mypage.html"
+                ><img src="./images/figma/nav-user.png" alt="" /><span
+                  >MY</span
+                ></a
+              >
+            </nav>
+            <nav class="nav" aria-label="주요 메뉴">
+              <a href="index.html"
+                ><img src="./images/figma/nav-home.png" alt="" /><span
+                  >홈</span
+                ></a
+              ><a href="custom-list.html"
+                ><img src="./images/figma/nav-file.png" alt="" /><span
+                  >맞춤공고</span
+                ></a
+              ><a href="schedule.html"
+                ><img src="./images/figma/nav-calendar.png" alt="" /><span
+                  >내 일정</span
+                ></a
+              ><a href="estate-map.html"
+                ><img src="./images/figma/nav-map.png" alt="" /><span
+                  >부동산 맵</span
+                ></a
+              ><a href="mypage.html" class="active" aria-current="page"
+                ><img src="./images/figma/nav-user.png" alt="" /><span
+                  >MY</span
+                ></a
+              >
+            </nav>
+          </div>
+          <footer class="footer">
+            <div class="footer-top">
+              <img
+                src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
+                alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
+              /><img
+                src="./images/footer-icon/한국토지주택공사.png"
+                alt="한국토지주택공사"
+              />
+            </div>
+            <p>
+              52852 경상남도 진주시 충의로 19 (충무공동) ·
+              <button data-action="privacy">개인정보 처리방침</button
+              ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
+            </p>
+          </footer>
+          <div class="sample-logo">
+            <img src="./images/header-icon/logo.png" alt="" />
+          </div>
+        </section>
+        <a href="screens.html" class="text-link">전체 화면과 연결 확인하기 →</a>
+      </section>
+      <noscript
+        >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+      >
+
+      <div>
+        <div id="modal-root"></div>
+        <div id="toast" class="toast" role="status" hidden=""></div>
+      </div>
+    </div>
+    <noscript
+      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
+    >
+  </body>
+</html>

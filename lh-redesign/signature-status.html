@@ -2,155 +2,18 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0066b3" />
-    <meta name="description" content="LH 청약플러스 · 서명 요청 현황" />
-    <title>LH 청약플러스 · 서명 요청 현황</title>
-    <link rel="stylesheet" href="./css/ui.css" />
-    <script src="./js/screen-registry.js" defer></script>
-    <script src="./js/app.js" defer></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta http-equiv="refresh" content="0;url=../signature-status.html" />
+    <title>LH 청약플러스 · 새 화면으로 이동</title>
+    <link rel="canonical" href="../signature-status.html" />
+    <script>
+      const target = new URL("../signature-status.html", location.href);
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.href);
+    </script>
   </head>
-  <body data-page="document-checklist" data-view="sent">
-    <div id="app">
-      <div class="app">
-        <header class="header">
-          <a href="notice-detail.html" class="back" aria-label="이전 화면">‹</a>
-          <h1>서류 준비</h1>
-        </header>
-        <main class="content">
-          <span class="eyebrow">준비 중인 공고</span>
-          <h2>수원시 청년 매입임대<br />예비입주자 모집</h2>
-          <div class="progress"><i style="width: 60%"></i></div>
-          <p class="progress-label">3 / 5 준비 완료</p>
-          <div class="doc-list">
-            <label class="doc-item"
-              ><span class="check"
-                ><input
-                  type="checkbox"
-                  data-doc="주민등록등본"
-                  aria-label="주민등록등본 준비 완료"
-                  checked="" /></span
-              ><span
-                ><strong>주민등록등본</strong
-                ><small class="done-text">준비 완료</small></span
-              ></label
-            ><label class="doc-item"
-              ><span class="check"
-                ><input
-                  type="checkbox"
-                  data-doc="가족관계증명서"
-                  aria-label="가족관계증명서 준비 완료"
-                  checked="" /></span
-              ><span
-                ><strong>가족관계증명서</strong
-                ><small class="done-text">준비 완료</small></span
-              ></label
-            ><label class="doc-item"
-              ><span class="check"
-                ><input
-                  type="checkbox"
-                  data-doc="소득 증빙 서류"
-                  aria-label="소득 증빙 서류 준비 완료"
-                  checked="" /></span
-              ><span
-                ><strong>소득 증빙 서류</strong
-                ><small class="done-text">준비 완료</small></span
-              ></label
-            >
-          </div>
-          <section class="request-track">
-            <span class="eyebrow">요청 현황</span>
-            <h3>개인정보 수집·이용 동의서<br />가족 서명 요청</h3>
-            <ol>
-              <li class="done">
-                <span>✓</span>
-                <div>
-                  요청함<small class="muted" style="display: block"
-                    >카카오톡으로 서명 요청을 보냈어요.</small
-                  >
-                </div>
-              </li>
-              <li class="">
-                <span>2</span>
-                <div>
-                  링크 열림<small class="muted" style="display: block"
-                    >가족이 링크를 열면 알려드려요.</small
-                  >
-                </div>
-              </li>
-              <li>
-                <span>3</span>
-                <div>
-                  서명 완료<small class="muted" style="display: block"
-                    >아직 서명을 기다리고 있어요.</small
-                  >
-                </div>
-              </li>
-            </ol>
-            <a class="btn secondary" href="signature-opened.html"
-              >요청 진행 현황 보기</a
-            ><a class="btn secondary" href="signature-request.html"
-              >가족에게 도착한 요청 보기</a
-            ><a class="btn secondary" href="signature-reminder.html"
-              >요청 다시 보내기</a
-            >
-          </section>
-          <label class="doc-item"
-            ><span class="check"
-              ><input
-                type="checkbox"
-                id="bank-copy"
-                aria-label="통장 사본 준비 완료" /></span
-            ><span
-              ><strong>통장 사본</strong><small>준비 전</small></span
-            ></label
-          >
-          <p class="muted">준비가 끝난 서류는 체크해 주세요.</p>
-          <button class="text-link" data-action="reset-demo">
-            시연 처음부터 ↺
-          </button>
-        </main>
-        <footer class="footer">
-          <div class="footer-top">
-            <img
-              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
-              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
-            /><img
-              src="./images/footer-icon/한국토지주택공사.png"
-              alt="한국토지주택공사"
-            />
-          </div>
-          <p>
-            52852 경상남도 진주시 충의로 19 (충무공동) ·
-            <button data-action="privacy">개인정보 처리방침</button
-            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
-          </p>
-        </footer>
-        <nav class="nav" aria-label="주요 메뉴">
-          <a href="index.html"
-            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
-          ><a href="custom-list.html" class="active" aria-current="page"
-            ><img src="./images/figma/nav-file.png" alt="" /><span
-              >맞춤공고</span
-            ></a
-          ><a href="schedule.html"
-            ><img src="./images/figma/nav-calendar.png" alt="" /><span
-              >내 일정</span
-            ></a
-          ><a href="estate-map.html"
-            ><img src="./images/figma/nav-map.png" alt="" /><span
-              >부동산 맵</span
-            ></a
-          ><a href="mypage.html"
-            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
-          >
-        </nav>
-        <div id="modal-root"></div>
-        <div id="toast" class="toast" role="status" hidden=""></div>
-      </div>
-    </div>
-    <noscript
-      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
-    >
+  <body>
+    <a href="../signature-status.html">새 LH 청약플러스 화면으로 이동하기</a>
   </body>
 </html>
