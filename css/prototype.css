@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{ou
 @media(max-width:389px){#app{zoom:var(--lh-mobile-scale,1)}.prototype-overlay{zoom:var(--lh-mobile-scale,1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .\[text-underline-position\:from-font\]{text-underline-position:from-font}
-.\[word-break\:break-word\]{word-break:break-word}
+.\[word-break\:break-word\]{word-break:keep-all;overflow-wrap:break-word}
 .absolute{position:absolute}
 .bg-\[\#00000066\]{background-color:#00000066}
 .bg-\[\#0056b3\]{background-color:#0056b3}
@@ -435,18 +435,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{ou
 .utility-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .utility-chip{border:1px solid #d9dee5;border-radius:9999px;padding:10px 14px;min-height:44px;font-size:14px;color:#525252;background:#fff;line-height:1.4}
 .utility-chip:hover,.utility-chip:focus-visible{border-color:#0056b3;color:#0056b3;background:#eef5fc}
-.utility-muted,.utility-disclaimer{font-size:13px;line-height:1.5;color:#525252;overflow-wrap:anywhere}
+.utility-muted,.utility-disclaimer{font-size:13px;line-height:1.5;color:#525252;overflow-wrap:break-word}
 .utility-disclaimer{text-align:center;padding-top:4px}
 .utility-result-list{display:flex;flex-direction:column;gap:12px}
 .utility-result{width:100%;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #d9dee5;border-radius:16px;line-height:1.5}
 .utility-result:hover{background:#f4f7fb;border-color:#0056b3}
-.utility-result strong{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.utility-result strong{font-weight:700;font-size:17px;overflow-wrap:break-word}
 .utility-result-category{font-size:13px;color:#0056b3;font-weight:500}
 .utility-empty{border-radius:16px;background:#f4f6f8;padding:24px 16px;text-align:center;font-size:15px;color:#525252;line-height:1.5}
 .utility-consult .utility-panel{max-height:calc(100dvh - 24px);gap:12px}
 .utility-consult-banner{background:#eef5fc;color:#0056b3;border-radius:12px;font-size:13px;padding:12px;line-height:1.5}
 .utility-chat{display:flex;flex-direction:column;gap:12px;max-height:min(48dvh,430px);min-height:180px;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px 8px}
-.utility-chat-bubble{padding:12px 14px;border-radius:16px;max-width:92%;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.utility-chat-bubble{padding:12px 14px;border-radius:16px;max-width:92%;line-height:1.5;font-size:15px;overflow-wrap:break-word}
 .utility-chat-bubble.bot{background:#f4f6f8;align-self:flex-start;border-top-left-radius:4px}
 .utility-chat-bubble.bot strong{font-size:13px;color:#0056b3;font-weight:700;display:block;margin-bottom:6px}
 .utility-chat-bubble.bot p+p{margin-top:4px}
@@ -467,3 +467,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{ou
 .lh-demo-note{font-size:12px;line-height:1.5;color:#525252;margin:0}
 .lh-saved-deadlines{display:grid;gap:8px;width:100%;margin-top:16px}
 .lh-saved-deadlines h2{font-size:16px;margin:0}
+
+
+/* Korean typography: wrap at spaces and punctuation, never in the middle
+   of normal Korean words. An emergency wrap is reserved for oversized tokens. */
+:root{word-break:keep-all;overflow-wrap:break-word;line-break:strict;hyphens:none}
+:is(#app,#modal-root,#toast) :is(p,h1,h2,h3,h4,li,dd,dt,button,a,label,span,strong,div){
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+:is(#app,#modal-root) p:not(.whitespace-nowrap){text-wrap:pretty}

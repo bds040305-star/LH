@@ -248,3 +248,38 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator('[data-name="맞춤 공고 요약"] h3').first.inner_text(),'1건')
         self.click('main [data-next="1108:5888"]','1143:879')
         self.assertEqual(self.page.locator('main [data-action=open-notice]').count(),1)
+
+    def test_12_korean_words_do_not_split_across_lines(self):
+        # Check rendered Korean text runs in every design state at the reference
+        # mobile width and scaled narrow/desktop viewports.
+        self.goto('index.html')
+        self.page.evaluate('document.fonts.ready')
+        files=sorted((ROOT/'prototype/screens').glob('*.html'))
+        self.assertEqual(len(files),151)
+        for width in (320,390,1440):
+            self.page.set_viewport_size({'width':width,'height':844})
+            self.page.evaluate('(w)=>document.documentElement.style.setProperty("--lh-mobile-scale",Math.min(1,w/390))',width)
+            checked=0
+            for file in files:
+                self.page.evaluate('(html)=>{document.querySelector("#app").innerHTML=html;document.querySelector("#modal-root").replaceChildren()}',file.read_text())
+                result=self.page.evaluate(r"""() => {
+                  let count=0, errors=[];
+                  const walker=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
+                  let n;
+                  while(n=walker.nextNode()){
+                    const el=n.parentElement;
+                    if(!el || el.closest('[hidden],.sr-only,script,style') || !el.getClientRects().length || getComputedStyle(el).visibility==='hidden') continue;
+                    const range=document.createRange();
+                    for(const word of n.textContent.matchAll(/[가-힣]{2,}/g)){
+                      range.setStart(n,word.index);range.setEnd(n,word.index+word[0].length);
+                      const boxes=[...range.getClientRects()];
+                      if(!boxes.length)continue;
+                      count++;
+                      if(Math.max(...boxes.map(x=>x.top))-Math.min(...boxes.map(x=>x.top))>3)errors.push(word[0]);
+                    }
+                  }
+                  return {count,errors};
+                }""")
+                checked+=result['count']
+                self.assertEqual(result['errors'],[],(width,file.name))
+            self.assertGreater(checked,1000,width)
