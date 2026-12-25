@@ -106,7 +106,7 @@
   }
   function applyNoticeContext(id){
     const n=selectedNotice();
-    if(!n||!data.applied)return;
+    if(!n)return;
     const route=routeFor(id);
     if(!["notice-detail.html","document-checklist.html","document-signed.html","signature-status.html","remaining-documents.html","schedule.html","schedule-add.html","schedule-saved.html","application-status.html","submitted-documents.html","mypage.html"].includes(route))return;
     const main=$("main",app);if(!main)return;
@@ -142,7 +142,7 @@
   setScale();addEventListener("resize",setScale,{passive:true});
   function toast(msg){toastNode.textContent=msg;toastNode.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastNode.hidden=true},2300);}
   function getTemplate(id){
-    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=20261225-conditions2",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
+    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=20261225-header1",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
     return cache.get(id);
   }
   function closeModal({restore=true}={}){
@@ -153,7 +153,7 @@
   }
   function updateURL(id,replace=false){
     const target=new URL(urlFor(id),location.href);
-    if(routeFor(id)==="notice-detail.html"&&selectedNotice()&&data.applied)target.searchParams.set("notice",data.activeNotice);
+    if(routeFor(id)==="notice-detail.html"&&selectedNotice())target.searchParams.set("notice",data.activeNotice);
     if(location.pathname===target.pathname&&location.search===target.search)return;
     if(!replace)depth++;history[replace?"replaceState":"pushState"]({lh:id,depth},"",target);
     document.title="LH 청약플러스 · "+titleFor(id);
@@ -202,12 +202,12 @@
     if(id==="1108:6064"&&fromTab)return currentMap();
     return id;
   }
-  async function render(id,{replace=false,historyMode=true,keepScroll=false,exact=false,focus=true}={}){
+  async function render(id,{replace=false,historyMode=true,keepScroll=false,exact=false,focus=true,reloadTemplate=false}={}){
     if(!valid(id))id="1108:5829";
     if(overlays[id]){await showOverlay(id,{replace,historyMode});return}
     const op=++pending,y=scrollY,focused=document.activeElement,focusAction=focused?.dataset?.action,focusValue=focused?.dataset?.value;
     try{
-      const markup=mainState()===id?null:await getTemplate(id);
+      const markup=mainState()===id&&!reloadTemplate?null:await getTemplate(id);
       if(op!==pending)return;
       closeModal({restore:false});
       if(markup)app.innerHTML=markup;
@@ -239,7 +239,7 @@
       modal.querySelector("[role=dialog]")?.focus({preventScroll:true});
     }catch(e){toast("팝업을 불러오지 못했어요.");console.error(e)}
   }
-  function dismiss(){closeModal();updateURL(mainState(),true);}
+  function dismiss(){const utility=modal.firstElementChild?.classList.contains("utility-overlay");closeModal();if(!utility)updateURL(mainState(),true);}
   function selectStyle(el,active,{light=false}={}){
     el.setAttribute("aria-pressed",String(active));
     el.classList.remove("bg-[#0056b3]","bg-[#e4e7ec]","bg-[#eef5fc]");
@@ -311,6 +311,87 @@
     const r=currentRoute(),fallback={"custom-list.html":"1108:5852","notice-detail.html":"1108:5888","document-checklist.html":"1108:5902","signature-request.html":"1108:5941","signature-consent.html":"1108:5950","signature-pad.html":"1108:5962","signature-preview.html":"1108:5974","signature-complete.html":"1108:6008","signature-status.html":"1108:5916","schedule-add.html":"1108:6039","schedule-saved.html":"1108:6039","submitted-documents.html":"1108:6111","application-status.html":"1108:6111"};
     go(fallback[r]||"1108:5829",{replace:true,fromTab:true});
   }
+
+  // Local, accessible top-header utilities. All notices and advice in these
+  // panels are portfolio demonstration content, not live LH services.
+  function utilityDialog(kind, title, markup){
+    ++pending;
+    closeModal({restore:false});
+    opener=document.activeElement;savedOverflow=document.body.style.overflow;
+    const shell=document.createElement("div");shell.className="utility-overlay utility-"+kind;
+    shell.innerHTML='<button type="button" class="utility-backdrop" data-action="close" aria-label="팝업 닫기" tabindex="-1"></button><section class="utility-panel" role="dialog" aria-modal="true" aria-labelledby="utility-title" tabindex="-1"><header class="utility-header"><h2 id="utility-title">'+title+'</h2><button type="button" class="utility-close" data-action="close" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>'+markup+'</section>';
+    modal.append(shell);app.inert=true;document.body.style.overflow="hidden";
+    return $(".utility-panel",shell);
+  }
+  const normalize=s=>s.toLowerCase().replace(/\s+/g,"").normalize("NFC");
+  const matchesNotice=(notice,query)=>{
+    const key=normalize([notice.title,notice.subtitle,notice.region,notice.locality,notice.rent,notice.household].join(" "));
+    return query.trim().split(/\s+/).filter(Boolean).every(term=>key.includes(normalize(term)));
+  };
+  function getRecent(){try{return JSON.parse(sessionStorage.getItem("lh-search-recent")||"[]").filter(v=>typeof v==="string").slice(0,5)}catch{return []}}
+  function setRecent(list){try{sessionStorage.setItem("lh-search-recent",JSON.stringify(list.slice(0,5)))}catch{}}
+  function openSearch(){
+    const panel=utilityDialog("search","통합 검색",'<form class="utility-search-form" role="search"><label class="utility-sr" for="notice-search">지역 또는 공고명 검색</label><input id="notice-search" type="search" placeholder="지역, 공고명을 입력해 주세요" autocomplete="off" maxlength="80"><button type="submit" class="utility-search-submit" aria-label="검색 실행"><img src="./images/prototype/94160da5fce1548c.svg" alt="" width="24" height="24"></button></form><div class="utility-search-content"></div><p class="utility-disclaimer">포트폴리오 시연용 검색 · 실제 공고와 다를 수 있어요.</p>');
+    const input=$("#notice-search",panel),content=$(".utility-search-content",panel);
+    function showDefault(){
+      content.replaceChildren();
+      const recent=getRecent(),heading=document.createElement("div");heading.className="utility-row";
+      const title=document.createElement("h3");title.textContent="최근 검색어";heading.append(title);
+      if(recent.length){const clear=document.createElement("button");clear.type="button";clear.className="utility-text-btn";clear.textContent="전체 삭제";clear.addEventListener("click",()=>{setRecent([]);showDefault()});heading.append(clear);}
+      content.append(heading);
+      const list=document.createElement("div");list.className="utility-chips";
+      if(!recent.length){const p=document.createElement("p");p.className="utility-muted";p.textContent="최근 검색한 내역이 없어요.";list.append(p)}
+      recent.forEach(term=>list.append(chip(term)));content.append(list);
+      const popular=document.createElement("h3");popular.textContent="추천 검색어";content.append(popular);
+      const keywords=document.createElement("div");keywords.className="utility-chips";
+      ["청년 매입임대","전세임대","행복주택","서울","부산"].forEach(term=>keywords.append(chip(term)));content.append(keywords);
+    }
+    function chip(term){const b=document.createElement("button");b.type="button";b.className="utility-chip";b.textContent=term;b.addEventListener("click",()=>{input.value=term;search(true)});return b}
+    function search(remember=false){
+      const q=input.value.trim();if(!q){showDefault();return;}
+      if(remember)setRecent([q,...getRecent().filter(t=>t!==q)]);
+      content.replaceChildren();
+      const matches=demoNotices.filter(n=>matchesNotice(n,q));
+      const h=document.createElement("h3");h.textContent="검색 결과 "+matches.length+"건";h.setAttribute("role","status");content.append(h);
+      if(!matches.length){const empty=document.createElement("div");empty.className="utility-empty";empty.textContent="검색 결과가 없어요. 다른 지역이나 공고명으로 검색해 보세요.";content.append(empty);return;}
+      const list=document.createElement("ul");list.className="utility-result-list";
+      matches.forEach(n=>{
+        const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="utility-result";b.dataset.action="search-notice";b.dataset.value=n.id;
+        const category=document.createElement("span");category.className="utility-result-category";category.textContent=n.locality+" · "+n.rent;
+        const title=document.createElement("strong");title.textContent=n.title+" "+n.subtitle.replace(" (시연 예시)","");
+        const deadline=document.createElement("span");deadline.className="utility-muted";deadline.textContent="접수 마감 "+n.date+(n.example?" · 시연용 예시":"");
+        b.append(category,title,deadline);li.append(b);list.append(li);
+        b.addEventListener("click",()=>setRecent([q,...getRecent().filter(t=>t!==q)]));
+      });
+      content.append(list);
+    }
+    input.addEventListener("input",()=>search());
+    $(".utility-search-form",panel).addEventListener("submit",e=>{e.preventDefault();search(true)});
+    showDefault();input.focus({preventScroll:true});
+  }
+  const consultTopics=[
+    {label:"맞춤 공고 찾기",keywords:["맞춤","공고","지역","검색","임대","분양"],answer:"지역, 임대 유형, 세대 구성을 선택하면 조건에 맞는 공고를 확인할 수 있어요.",link:"맞춤 조건 설정",id:"1108:5852"},
+    {label:"신청 자격 확인",keywords:["자격","순위","소득","자산","무주택"],answer:"공고 상세에서 자격 기준을 확인할 수 있어요. 실제 신청 자격은 해당 공고문을 기준으로 확인해 주세요.",link:"맞춤 공고 보기",id:"1108:5888"},
+    {label:"제출 서류 준비",keywords:["서류","등본","증명","제출"],answer:"서류 체크리스트에서 준비된 서류와 남은 서류를 확인할 수 있어요.",link:"서류 체크리스트",id:"1108:5916"},
+    {label:"가족 서명 요청",keywords:["가족","서명","카카오","문자"],answer:"가족 서명 요청 화면에서 공유 과정을 시연할 수 있어요. 실제 메시지는 발송되지 않아요.",link:"가족 서명 요청",id:"1108:6078"},
+    {label:"신청 일정 확인",keywords:["일정","마감","언제","접수","캘린더"],answer:"내 일정에서 접수 마감과 저장한 일정을 확인할 수 있어요.",link:"내 일정",id:"1108:6039"}
+  ];
+  function openConsult(){
+    const panel=utilityDialog("consult","청약 상담",'<p class="utility-consult-banner">시연용 상담 · 실제 상담원 연결 및 전송은 하지 않아요.</p><div class="utility-chat" role="log" aria-live="polite" aria-label="상담 대화"><div class="utility-chat-bubble bot"><strong>청약플러스 안내</strong><p>안녕하세요! 무엇을 도와드릴까요?</p><p>궁금한 주제를 선택하거나 질문을 입력해 주세요.</p></div><div class="utility-chips utility-topics"></div></div><form class="utility-chat-form"><label class="utility-sr" for="consult-message">상담 질문</label><input id="consult-message" placeholder="궁금한 내용을 입력해 주세요" maxlength="160" autocomplete="off"><button type="submit">보내기</button></form><p class="utility-disclaimer">개인정보는 입력하지 마세요. 대화는 외부로 전달되지 않아요.</p>');
+    const chat=$(".utility-chat",panel),input=$("#consult-message",panel),chips=$(".utility-topics",panel);
+    function answer(message,topic){
+      if(!message.trim())return;
+      const user=document.createElement("p");user.className="utility-chat-bubble user";user.textContent=message;chat.append(user);
+      const bot=document.createElement("div");bot.className="utility-chat-bubble bot";
+      const name=document.createElement("strong");name.textContent="청약플러스 안내";const p=document.createElement("p");p.textContent=topic?.answer||"이 시연에서는 맞춤 공고, 신청 자격, 제출 서류, 가족 서명, 일정 확인을 도와드려요. 위 주제 중 하나를 선택해 주세요.";bot.append(name,p);
+      if(topic){const btn=document.createElement("button");btn.type="button";btn.className="utility-route";btn.dataset.action="consult-route";btn.dataset.value=topic.id;btn.textContent=topic.link+"  ›";bot.append(btn)}
+      chat.append(bot);chat.scrollTop=chat.scrollHeight;
+    }
+    consultTopics.forEach(topic=>{const b=document.createElement("button");b.type="button";b.className="utility-chip";b.textContent=topic.label;b.addEventListener("click",()=>answer(topic.label,topic));chips.append(b)});
+    $(".utility-chat-form",panel).addEventListener("submit",e=>{e.preventDefault();const msg=input.value.trim();if(!msg)return;const topic=consultTopics.find(t=>t.keywords.some(k=>normalize(msg).includes(normalize(k))));answer(msg,topic);input.value="";input.focus()});
+    panel.focus({preventScroll:true});
+  }
+
   app.addEventListener("click",handle);modal.addEventListener("click",handle);
   function handle(e){
     const t=e.target.closest("[data-action],[data-next]");
@@ -326,7 +407,10 @@
       case "back":back();break;
       case "close":dismiss();break;
       case "overlay":showOverlay(v);break;
-      case "consult":toast("상담 안내 · 포트폴리오 시연 화면입니다.");break;
+      case "consult":openConsult();break;
+      case "search":openSearch();break;
+      case "search-notice":chooseNotice(v);render(currentDetail(),{reloadTemplate:true});break;
+      case "consult-route":go(v,{fromTab:true});break;
       case "region-open":showOverlay(v==="map"?"1140:3198":"1140:3124");break;
       case "region-choice":selectedRegion=v;updateRegionSheet();break;
       case "region-confirm":
@@ -344,7 +428,7 @@
       case "applied-filter":
         data.appliedMask^=1<<Number(v);save();renderAppliedList();break;
       case "open-notice":
-        chooseNotice(v);render(currentDetail());break;
+        chooseNotice(v);render(currentDetail(),{reloadTemplate:true});break;
       case "reset":data.region="";data.rent="매입임대";data.household="청년 1인";data.income=false;save();render("1108:5852",{keepScroll:true});break;
       case "filter":data.filters^=1<<filterNames.indexOf(v);save();render(filterIds[data.filters],{keepScroll:true,focus:false});break;
       case "map-filter":
@@ -383,7 +467,7 @@
   });
   function fromLocation(){
     const p=new URLSearchParams(location.search),id=p.get("state")?.replace("-",":");
-    if(p.has("notice")&&findNotice(p.get("notice"))){chooseNotice(p.get("notice"));if(!data.applied){const n=selectedNotice();data.applied={region:n.region,rent:n.rent,household:n.household,income:false};data.appliedMask=7;save();}}
+    if(p.has("notice")&&findNotice(p.get("notice"))){chooseNotice(p.get("notice"));}
     if(valid(id))return id;
     const f=location.pathname.split("/").at(-1)||"index.html";
     if(f==="custom-conditions.html"&&data.region)return currentCondition();
