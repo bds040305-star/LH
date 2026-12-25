@@ -1,107 +1,50 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0066b3" />
-    <meta name="description" content="LH 청약플러스 · 직접 서명 · 입력 완료" />
-    <title>LH 청약플러스 · 직접 서명 · 입력 완료</title>
-    <link rel="stylesheet" href="./css/ui.css?v=20261102-root" />
-    <script src="./js/screen-registry.js?v=20261102-root" defer></script>
-    <script src="./js/app.js?v=20261102-root" defer></script>
-  </head>
-  <body data-page="signature-request" data-view="drawn">
-    <div id="app">
-      <div class="app">
-        <header class="header">
-          <a href="signature-request.html" class="back" aria-label="이전 화면"
-            >‹</a
-          >
-          <h1>서명하기</h1>
-        </header>
-        <main class="content">
-          <span class="eyebrow">가족 서명 · 2/2</span>
-          <section class="hero">
-            <h3 style="margin: 0">아래 칸에 손가락으로 서명해 주세요</h3>
-          </section>
-          <div class="canvas-wrap">
-            <div class="canvas-box">
-              <canvas
-                id="signature-canvas"
-                aria-label="서명 입력 영역"
-                tabindex="0"
-                width="346"
-                height="180"
-              ></canvas
-              ><span class="canvas-placeholder" hidden=""
-                >여기에 서명해 주세요</span
-              >
-            </div>
-          </div>
-          <button
-            type="button"
-            class="btn secondary"
-            data-action="clear-signature"
-          >
-            다시 쓰기
-          </button>
-          <section class="section">
-            <h3>서명 미리보기</h3>
-            <small>개인정보 수집·이용 동의서 · 가족</small>
-            <div class="signature-preview" id="live-preview">
-              <img
-                src="data:image/png;base64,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"
-                alt="서명 예시 미리보기"
-              />
-            </div>
-            <button type="button" class="btn" data-action="complete-signature">
-              서명 완료
-            </button>
-            <p class="feedback" id="signature-feedback" role="status"></p>
-            <small>서명을 완료하면 신청자에게 전달됩니다.</small>
-          </section>
-        </main>
-        <footer class="footer">
-          <div class="footer-top">
-            <img
-              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
-              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
-            /><img
-              src="./images/footer-icon/한국토지주택공사.png"
-              alt="한국토지주택공사"
-            />
-          </div>
-          <p>
-            52852 경상남도 진주시 충의로 19 (충무공동) ·
-            <button data-action="privacy">개인정보 처리방침</button
-            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
-          </p>
-        </footer>
-        <nav class="nav" aria-label="주요 메뉴">
-          <a href="index.html"
-            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
-          ><a href="custom-list.html" class="active" aria-current="page"
-            ><img src="./images/figma/nav-file.png" alt="" /><span
-              >맞춤공고</span
-            ></a
-          ><a href="schedule.html"
-            ><img src="./images/figma/nav-calendar.png" alt="" /><span
-              >내 일정</span
-            ></a
-          ><a href="estate-map.html"
-            ><img src="./images/figma/nav-map.png" alt="" /><span
-              >부동산 맵</span
-            ></a
-          ><a href="mypage.html"
-            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
-          >
-        </nav>
-        <div id="modal-root"></div>
-        <div id="toast" class="toast" role="status" hidden=""></div>
-      </div>
-    </div>
-    <noscript
-      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
-    >
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0056b3">
+<title>LH 청약플러스 · 받은 서명 요청 (4) 서명하기 · 서명 입력 완료</title>
+<meta name="description" content="LH 청약플러스 개인 리디자인 포트폴리오 시연">
+<link rel="stylesheet" href="./css/prototype.css?v=20261225">
+<script src="./js/prototype-registry.js?v=20261225" defer></script><script src="./js/prototype.js?v=20261225" defer></script>
+</head>
+<body data-initial-screen="1108:5986">
+<a class="skip-link" href="#screen-content">본문 바로가기</a><div id="app"><div class="bg-white content-stretch flex flex-col gap-[var(--lh-space-0,0px)] items-start p-[var(--lh-space-0,0px)] relative size-full prototype-screen" data-node-id="1108:5986" data-name="받은 서명 요청 (4) 서명하기 · 서명 입력 완료 [모바일]" data-screen="1108:5986" style="--frame-height:1162px">
+<div class="bg-white content-stretch flex gap-[var(--lh-space-0,0px)] h-[44px] items-center overflow-clip px-[var(--lh-space-24,24px)] py-[var(--lh-space-0,0px)] relative shrink-0 w-[390px]" data-node-id="724:22061" data-name="LH / System / Status Bar">
+<p class="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[15px] w-[285px]" data-node-id="860:1287">9:41</p>
+<div class="absolute h-[11.337px] right-[15.34px] top-[17px] w-[66.661px]" data-node-id="860:1289" data-name="Right Side"><img alt="" class="absolute block inset-0 max-w-none size-full" src="./images/prototype/a6865447f591e606.svg"></div>
+</div>
+<header class="bg-white content-stretch flex gap-[var(--lh-space-8,8px)] h-[64px] items-center overflow-clip px-[var(--lh-space-8,8px)] py-[var(--lh-space-0,0px)] relative shrink-0 w-[390px] prototype-header" data-node-id="1108:5988" data-name="Header"><button class="content-stretch cursor-pointer flex gap-[var(--lh-space-0,0px)] items-center justify-center p-[var(--lh-space-0,0px)] relative shrink-0 size-[48px] prototype-control" data-node-id="I1108:5988;865:1706" data-name="Icon button / 48 → 01" type="button" data-action="back" aria-label="이전 화면"><span class="relative shrink-0 size-[24px] block" data-node-id="860:1346"><img alt="" class="absolute block inset-0 max-w-none size-full" src="./images/prototype/c8fd491251ad8fd9.svg"></span></button><h1 class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[19px] w-[270px] screen-title" data-node-id="I1108:5988;865:1707">서명하기</h1></header><main class="bg-white content-stretch flex flex-col gap-[var(--lh-space-24,24px)] items-start overflow-clip px-[var(--lh-space-16,16px)] py-[var(--lh-space-24,24px)] relative shrink-0 w-[390px] prototype-content" data-node-id="1108:5989" data-name="Content" id="screen-content" style="min-height:830px"><div class="bg-[#eef5fc] content-stretch flex gap-[var(--lh-space-0,0px)] items-center px-[var(--lh-space-8,8px)] py-[var(--lh-space-4,4px)] relative rounded-[var(--lh-radius-10,10px)] shrink-0" data-node-id="1108:5990" data-name="LH / Common / Badge"><p class="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.5] not-italic relative shrink-0 text-[#0056b3] text-[15px] whitespace-nowrap" data-node-id="I1108:5990;538:7112">가족 서명 · 2 / 2</p></div>
+<div class="bg-[#edf6e8] content-stretch flex flex-col gap-[var(--lh-space-8,8px)] items-start overflow-clip p-[var(--lh-space-16,16px)] relative rounded-[var(--lh-radius-24,24px)] shrink-0 w-[358px]" data-node-id="862:1491"><div class="[word-break:break-word] font-['Pretendard:Bold'] leading-[0] not-italic relative shrink-0 text-[#171717] text-[19px] w-full" data-node-id="862:1490"><p class="leading-[1.5] mb-0">아래 칸에 손가락으로 서명해 주세요</p></div></div>
+<div class="bg-[#eef5fc] content-stretch flex flex-col gap-[var(--lh-space-8,8px)] h-[208px] items-start justify-center overflow-clip p-[var(--lh-space-16,16px)] relative rounded-[var(--lh-radius-20,20px)] shrink-0 w-[358px] signature-holder" data-signature-holder="true">
+<div class="h-[90px] relative shrink-0 w-[260px]" data-name="Frame"><img alt="서명 미리보기" class="absolute block inset-0 max-w-none size-full" src="./images/prototype/9f0b15a1c17acd2d.svg" data-signature-preview="true"></div>
+<canvas class="signature-draw" width="716" height="416" aria-label="서명 입력 영역" tabindex="0" data-signature="canvas"></canvas>
+</div>
+<button class="bg-white border border-[#0056b3] border-solid content-stretch cursor-pointer flex gap-[var(--lh-space-0,0px)] h-[48px] items-center justify-center p-[var(--lh-space-0,0px)] relative rounded-[var(--lh-radius-12,12px)] shrink-0 w-[358px] prototype-control" data-node-id="1108:5993" data-name="LH 2026/Button/Secondary → 13" data-next="1108:5974" type="button" data-action="signature-clear"><span class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic relative shrink-0 text-[#0056b3] text-[17px] text-left whitespace-nowrap block" data-node-id="I1108:5993;538:7108">다시 쓰기</span></button><div class="bg-white border border-[#d9dee5] border-solid content-stretch flex flex-col gap-[var(--lh-space-16,16px)] items-start overflow-clip p-[var(--lh-space-16,16px)] relative rounded-[var(--lh-radius-24,24px)] shrink-0 w-[358px]" data-node-id="865:1806">
+<p class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[17px] w-[326px]" data-node-id="865:1803">서명 미리보기</p>
+<p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#525252] text-[15px] w-[326px]" data-node-id="865:1804">개인정보 수집·이용 동의서 · 가족</p>
+<div class="bg-[#eef5fc] content-stretch flex flex-col gap-[var(--lh-space-8,8px)] h-[104px] items-start justify-center overflow-clip p-[var(--lh-space-16,16px)] relative rounded-[var(--lh-radius-20,20px)] shrink-0 w-[326px]"><div class="h-[90px] relative shrink-0 w-[260px]" data-name="Frame"><img alt="서명 미리보기" class="absolute block inset-0 max-w-none size-full" src="./images/prototype/9f0b15a1c17acd2d.svg" data-signature-preview="true"></div></div>
+</div>
+<button class="bg-[#0056b3] content-stretch cursor-pointer flex gap-[var(--lh-space-0,0px)] h-[48px] items-center justify-center p-[var(--lh-space-0,0px)] relative rounded-[var(--lh-radius-12,12px)] shrink-0 w-[358px] prototype-control" data-node-id="1108:5995" data-name="LH 2026/Button/Primary → 17" data-next="1108:6021" type="button" data-action="signature-complete"><span class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic relative shrink-0 text-[17px] text-left text-white whitespace-nowrap block" data-node-id="I1108:5995;538:7106">서명 완료</span></button><p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#525252] text-[15px] w-[358px]" data-node-id="1108:5996">완료하면 신청자에게 서명이 전달돼요.</p></main><footer class="bg-[#eef5fc] content-stretch flex flex-col gap-[var(--lh-space-0,0px)] items-start px-[var(--lh-space-16,16px)] py-[var(--lh-space-24,24px)] relative shrink-0 w-[390px] prototype-footer" data-node-id="1108:5997" data-name="LH / Common / App Footer"><div class="content-stretch flex flex-col gap-[var(--lh-space-12,12px)] items-start p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5997;578:1244" data-name="Footer / Content">
+<div class="[word-break:break-word] content-stretch flex gap-[var(--lh-space-8,8px)] items-center not-italic p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5997;578:1239" data-name="Footer / Brand">
+<div class="flex-[1_0_0] font-['Pretendard:Bold'] leading-[0] min-w-px relative text-[#171717] text-[0px] whitespace-pre-wrap" data-node-id="I1108:5997;578:1233">
+<p class="mb-0 text-[17px]"><span class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic text-[#326b17]">살고 싶은 집과 도시로</span><span class="leading-[1.5]"> </span></p>
+<p class="leading-[1.5] text-[#0056b3] text-[17px]">국민의 희망을 가꾸는 기업</p>
+</div>
+<p class="font-['CJ_ONLYONE_NEW_title:Bold'] leading-[normal] relative shrink-0 text-[#a0a0a0] text-[16px] whitespace-nowrap" data-node-id="I1108:5997;578:1234">한국토지주택공사</p>
+</div>
+<div class="content-stretch flex flex-col gap-[var(--lh-space-8,8px)] items-start p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5997;578:1243" data-name="Footer / Information">
+<p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[13px] w-full" data-node-id="I1108:5997;578:1235">52852 경상남도 진주시 충의로 19 (충무공동)</p>
+<div class="content-stretch flex gap-[var(--lh-space-8,8px)] items-center justify-between min-h-[32px] p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5997;578:1242" data-name="Footer / Privacy &amp; Accessibility">
+<a class="[word-break:break-word] block font-['Pretendard:Regular'] leading-[0] not-italic relative shrink-0 text-[#0056b3] text-[0px] whitespace-nowrap" href="https://apply.lh.or.kr/lhapply/iv/indvdlView/selectIndvdlView.do?mi=1266" data-node-id="I1108:5997;578:1237" target="_blank" rel="noopener noreferrer"><p class="[text-underline-position:from-font] cursor-pointer decoration-from-font decoration-solid leading-[1.5] text-[13px] underline">개인정보 처리방침</p></a><div class="h-[24px] relative shrink-0 w-[34px]" data-node-id="I1108:5997;578:1232" data-name="imageye___-_imgi_20_img_WA_Mark 1"><img alt="Figma 원본 시안의 웹 접근성 마크" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="./images/prototype/cd83214a53a1ae3d.png"></div>
+</div>
+</div>
+<p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#525252] text-[13px] w-full" data-node-id="I1108:5997;578:1236">Copyright 2023 korea land &amp; housing corporation all rights reserved.</p>
+</div></footer>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast" class="notice-toast" role="status" hidden></div>
+<noscript>선택 및 서명 기능은 JavaScript가 필요해요.</noscript>
+</body>
 </html>

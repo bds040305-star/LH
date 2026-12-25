@@ -1,92 +1,53 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0066b3" />
-    <meta
-      name="description"
-      content="LH 청약플러스 · 서류 내용 확인 · 동의 완료"
-    />
-    <title>LH 청약플러스 · 서류 내용 확인 · 동의 완료</title>
-    <link rel="stylesheet" href="./css/ui.css?v=20261102-root" />
-    <script src="./js/screen-registry.js?v=20261102-root" defer></script>
-    <script src="./js/app.js?v=20261102-root" defer></script>
-  </head>
-  <body data-page="signature-request" data-view="consent">
-    <div id="app">
-      <div class="app">
-        <header class="header">
-          <a href="signature-sent.html" class="back" aria-label="이전 화면"
-            >‹</a
-          >
-          <h1>서류 내용 확인</h1>
-        </header>
-        <main class="content">
-          <span class="eyebrow">가족 서명 · 1/2</span>
-          <h2>도윤 님이<br />서명을 요청했어요</h2>
-          <section class="paper">
-            <h3>개인정보 수집·이용 동의서</h3>
-            <p>서류 제출을 위해 확인이 필요해요.</p>
-            <p>
-              서명 요청자: 도윤<br />요청 서류: 개인정보 수집·이용 동의서<br />사용
-              목적: LH 청약 신청
-            </p>
-            <small
-              >실제 개인정보를 수집하지 않는 포트폴리오 시연입니다. 내용을
-              확인한 뒤 서명해 주세요.</small
-            >
-          </section>
-          <label class="consent"
-            ><input id="consent" type="checkbox" checked="" /><img
-              src="./images/figma/checkbox-checked.png"
-              alt=""
-            />서류 내용을 확인했고 서명에 동의합니다.</label
-          ><button type="button" class="btn" data-action="start-signature">
-            서명하러 가기</button
-          ><small>확인 후에만 서명을 진행할 수 있어요.</small>
-        </main>
-        <footer class="footer">
-          <div class="footer-top">
-            <img
-              src="./images/footer-icon/살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업.png"
-              alt="살고 싶은 집과 도시로 국민의 희망을 가꾸는 기업"
-            /><img
-              src="./images/footer-icon/한국토지주택공사.png"
-              alt="한국토지주택공사"
-            />
-          </div>
-          <p>
-            52852 경상남도 진주시 충의로 19 (충무공동) ·
-            <button data-action="privacy">개인정보 처리방침</button
-            ><br />Copyright 2026 LH All rights reserved. · 포트폴리오 시연
-          </p>
-        </footer>
-        <nav class="nav" aria-label="주요 메뉴">
-          <a href="index.html"
-            ><img src="./images/figma/nav-home.png" alt="" /><span>홈</span></a
-          ><a href="custom-list.html" class="active" aria-current="page"
-            ><img src="./images/figma/nav-file.png" alt="" /><span
-              >맞춤공고</span
-            ></a
-          ><a href="schedule.html"
-            ><img src="./images/figma/nav-calendar.png" alt="" /><span
-              >내 일정</span
-            ></a
-          ><a href="estate-map.html"
-            ><img src="./images/figma/nav-map.png" alt="" /><span
-              >부동산 맵</span
-            ></a
-          ><a href="mypage.html"
-            ><img src="./images/figma/nav-user.png" alt="" /><span>MY</span></a
-          >
-        </nav>
-        <div id="modal-root"></div>
-        <div id="toast" class="toast" role="status" hidden=""></div>
-      </div>
-    </div>
-    <noscript
-      >서명과 선택 기능을 사용하려면 JavaScript를 활성화해 주세요.</noscript
-    >
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0056b3">
+<title>LH 청약플러스 · 받은 서명 요청 (2) 서류 내용 확인 · 동의 완료</title>
+<meta name="description" content="LH 청약플러스 개인 리디자인 포트폴리오 시연">
+<link rel="stylesheet" href="./css/prototype.css?v=20261225">
+<script src="./js/prototype-registry.js?v=20261225" defer></script><script src="./js/prototype.js?v=20261225" defer></script>
+</head>
+<body data-initial-screen="1108:5962">
+<a class="skip-link" href="#screen-content">본문 바로가기</a><div id="app"><div class="bg-white content-stretch flex flex-col gap-[var(--lh-space-0,0px)] items-start p-[var(--lh-space-0,0px)] relative size-full prototype-screen" data-node-id="1108:5962" data-name="받은 서명 요청 (2) 서류 내용 확인 · 동의 완료 [모바일]" data-screen="1108:5962" style="--frame-height:1068px">
+<div class="bg-white content-stretch flex gap-[var(--lh-space-0,0px)] h-[44px] items-center overflow-clip px-[var(--lh-space-24,24px)] py-[var(--lh-space-0,0px)] relative shrink-0 w-[390px]" data-node-id="724:22061" data-name="LH / System / Status Bar">
+<p class="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[15px] w-[285px]" data-node-id="860:1287">9:41</p>
+<div class="absolute h-[11.337px] right-[15.34px] top-[17px] w-[66.661px]" data-node-id="860:1289" data-name="Right Side"><img alt="" class="absolute block inset-0 max-w-none size-full" src="./images/prototype/a6865447f591e606.svg"></div>
+</div>
+<header class="bg-white content-stretch flex gap-[var(--lh-space-8,8px)] h-[64px] items-center overflow-clip px-[var(--lh-space-8,8px)] py-[var(--lh-space-0,0px)] relative shrink-0 w-[390px] prototype-header" data-node-id="1108:5964" data-name="Header"><button class="content-stretch cursor-pointer flex gap-[var(--lh-space-0,0px)] items-center justify-center p-[var(--lh-space-0,0px)] relative shrink-0 size-[48px] prototype-control" data-node-id="I1108:5964;865:1706" data-name="Icon button / 48 → 01" type="button" data-action="back" aria-label="이전 화면"><span class="relative shrink-0 size-[24px] block" data-node-id="860:1346"><img alt="" class="absolute block inset-0 max-w-none size-full" src="./images/prototype/c8fd491251ad8fd9.svg"></span></button><h1 class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[19px] w-[270px] screen-title" data-node-id="I1108:5964;865:1707">서류 내용 확인</h1></header><main class="bg-white content-stretch flex flex-col gap-[var(--lh-space-24,24px)] items-start overflow-clip px-[var(--lh-space-16,16px)] py-[var(--lh-space-24,24px)] relative shrink-0 w-[390px] prototype-content" data-node-id="1108:5965" data-name="Content" id="screen-content" style="min-height:716px"><div class="bg-[#eef5fc] content-stretch flex gap-[var(--lh-space-0,0px)] items-center px-[var(--lh-space-8,8px)] py-[var(--lh-space-4,4px)] relative rounded-[var(--lh-radius-10,10px)] shrink-0" data-node-id="1108:5966" data-name="LH / Common / Badge"><p class="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.5] not-italic relative shrink-0 text-[#0056b3] text-[15px] whitespace-nowrap" data-node-id="I1108:5966;538:7112">가족 서명 · 1 / 2</p></div>
+<div class="[word-break:break-word] font-['Pretendard:Bold'] leading-[0] not-italic relative shrink-0 text-[#171717] text-[28px] w-[358px]" data-node-id="1108:5967">
+<p class="leading-[1.5] mb-0">도윤 님이</p>
+<p class="leading-[1.5]">서명을 요청했어요</p>
+</div>
+<div class="bg-white border border-[#d9dee5] border-solid content-stretch flex flex-col gap-[var(--lh-space-16,16px)] items-start overflow-clip p-[var(--lh-space-16,16px)] relative rounded-[var(--lh-radius-24,24px)] shrink-0 w-[358px]" data-node-id="724:22134" data-name="LH / Card / Consent Preview">
+<h2 class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[19px] w-[326px] section-title" data-node-id="870:1749">개인정보 수집·이용 동의서</h2>
+<p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[17px] w-[326px]" data-node-id="870:1750">서명 대상 내용을 먼저 확인해 주세요.</p>
+<div class="[word-break:break-word] font-['Pretendard:Regular'] leading-[0] not-italic relative shrink-0 text-[#525252] text-[15px] w-[326px] whitespace-pre-wrap" data-node-id="870:1751"><p class="leading-[1.5] mb-0" style="white-space:pre-line">신청자  김도윤
+서명자  가족
+요청 항목  개인정보 동의</p></div>
+<div class="bg-[#f4f6f8] content-stretch flex flex-col gap-[var(--lh-space-16,16px)] items-start overflow-clip p-[var(--lh-space-16,16px)] relative rounded-[var(--lh-radius-24,24px)] shrink-0 w-[326px]" data-node-id="862:1536"><div class="[word-break:break-word] font-['Pretendard:Regular'] leading-[0] not-italic relative shrink-0 text-[#525252] text-[15px] w-full" data-node-id="862:1535"><p class="leading-[1.5] mb-0">실제 서비스에서는 전체 동의서와 개인정보 처리 내용을 제공합니다.</p></div></div>
+<p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#525252] text-[13px] w-[326px]" data-node-id="870:1754">문서 내용은 디자인용 예시입니다.</p>
+</div>
+<button class="content-stretch cursor-pointer flex gap-[var(--lh-space-16,16px)] items-center p-[var(--lh-space-8,8px)] relative shrink-0 w-[358px] prototype-control" data-node-id="1177:11944" type="button" data-action="consent" aria-pressed="true"><span class="bg-[#659e00] border border-[#659e00] border-solid content-stretch flex flex-col gap-[var(--lh-space-0,0px)] items-start overflow-clip p-[var(--lh-space-0,0px)] relative rounded-[var(--lh-radius-4,4px)] shrink-0 size-[24px]" data-node-id="1177:11941" data-name="Checkbox"><span class="relative shrink-0 size-[24px] block" data-node-id="860:1307"><img alt="" class="absolute block inset-0 max-w-none size-full" src="./images/prototype/a39e713fee0727d7.svg"></span></span><span class="content-stretch flex flex-[1_0_0] flex-col gap-[var(--lh-space-4,4px)] items-start min-w-px overflow-clip p-[var(--lh-space-0,0px)] relative" data-node-id="1177:11942" data-name="Label"><span class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#525252] text-[17px] w-full block" data-node-id="1177:11943">서류 내용을 확인했어요</span></span></button><a class="bg-[#0056b3] content-stretch cursor-pointer flex gap-[var(--lh-space-0,0px)] h-[48px] items-center justify-center p-[var(--lh-space-0,0px)] relative rounded-[var(--lh-radius-12,12px)] shrink-0 w-[358px]" data-node-id="1108:5970" data-name="LH 2026/Button/Primary → 13" href="signature-pad.html" data-next="1108:5974"><p class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic relative shrink-0 text-[17px] text-left text-white whitespace-nowrap" data-node-id="I1108:5970;538:7106">서명하러 가기</p></a><p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#525252] text-[15px] w-[358px]" data-node-id="1108:5971">확인 후 다음 단계로 이동할 수 있어요.</p></main><footer class="bg-[#eef5fc] content-stretch flex flex-col gap-[var(--lh-space-0,0px)] items-start px-[var(--lh-space-16,16px)] py-[var(--lh-space-24,24px)] relative shrink-0 w-[390px] prototype-footer" data-node-id="1108:5972" data-name="LH / Common / App Footer"><div class="content-stretch flex flex-col gap-[var(--lh-space-12,12px)] items-start p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5972;578:1244" data-name="Footer / Content">
+<div class="[word-break:break-word] content-stretch flex gap-[var(--lh-space-8,8px)] items-center not-italic p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5972;578:1239" data-name="Footer / Brand">
+<div class="flex-[1_0_0] font-['Pretendard:Bold'] leading-[0] min-w-px relative text-[#171717] text-[0px] whitespace-pre-wrap" data-node-id="I1108:5972;578:1233">
+<p class="mb-0 text-[17px]"><span class="[word-break:break-word] font-['Pretendard:Bold'] leading-[1.5] not-italic text-[#326b17]">살고 싶은 집과 도시로</span><span class="leading-[1.5]"> </span></p>
+<p class="leading-[1.5] text-[#0056b3] text-[17px]">국민의 희망을 가꾸는 기업</p>
+</div>
+<p class="font-['CJ_ONLYONE_NEW_title:Bold'] leading-[normal] relative shrink-0 text-[#a0a0a0] text-[16px] whitespace-nowrap" data-node-id="I1108:5972;578:1234">한국토지주택공사</p>
+</div>
+<div class="content-stretch flex flex-col gap-[var(--lh-space-8,8px)] items-start p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5972;578:1243" data-name="Footer / Information">
+<p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#171717] text-[13px] w-full" data-node-id="I1108:5972;578:1235">52852 경상남도 진주시 충의로 19 (충무공동)</p>
+<div class="content-stretch flex gap-[var(--lh-space-8,8px)] items-center min-h-[32px] p-[var(--lh-space-0,0px)] relative shrink-0 w-full" data-node-id="I1108:5972;578:1242" data-name="Footer / Privacy &amp; Accessibility">
+<a class="[word-break:break-word] block font-['Pretendard:Regular'] leading-[0] not-italic relative shrink-0 text-[#0056b3] text-[0px] whitespace-nowrap" href="https://apply.lh.or.kr/lhapply/iv/indvdlView/selectIndvdlView.do?mi=1266" data-node-id="I1108:5972;578:1237" target="_blank" rel="noopener noreferrer"><p class="[text-underline-position:from-font] cursor-pointer decoration-from-font decoration-solid leading-[1.5] text-[13px] underline">개인정보 처리방침</p></a><div class="h-[24px] relative shrink-0 w-[34px]" data-node-id="I1108:5972;578:1232" data-name="imageye___-_imgi_20_img_WA_Mark 1"><img alt="Figma 원본 시안의 웹 접근성 마크" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="./images/prototype/cd83214a53a1ae3d.png"></div>
+</div>
+</div>
+<p class="[word-break:break-word] font-['Pretendard:Regular'] leading-[1.5] not-italic relative shrink-0 text-[#525252] text-[13px] w-full" data-node-id="I1108:5972;578:1236">Copyright 2023 korea land &amp; housing corporation all rights reserved.</p>
+</div></footer><div class="bg-[#f4f6f8] h-[20px] relative shrink-0 w-[390px]" data-node-id="1108:5973" data-name="Rectangle"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast" class="notice-toast" role="status" hidden></div>
+<noscript>선택 및 서명 기능은 JavaScript가 필요해요.</noscript>
+</body>
 </html>

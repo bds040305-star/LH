@@ -1,3 +1,19 @@
+# LH 청약플러스 · 2026-12-25 Figma 프로토타입 구현
+
+- 배포: https://bds040305-star.github.io/LH/
+- 전체 화면: https://bds040305-star.github.io/LH/screens.html
+- 파일: https://www.figma.com/design/gY9exTcbDdqE2H5bykTqiJ/?node-id=1108-920
+- Figma 화면·팝업·상태 151개를 실제 HTML 구조로 구성했습니다. 27개 대표 진입 URL을 유지하고 상태 전환 URL을 함께 제공합니다.
+- 공통 CSS: `css/prototype.css` · 상태 관리 및 이벤트 연결: `js/prototype.js` · 화면 목록과 Figma 프로토타입 그래프: `js/prototype-registry.js`.
+- 각 HTML 화면은 `prototype/screens/`에서 개별 로드합니다. Figma 페이지 전체 스크린샷을 화면 구현에 사용하지 않았습니다.
+- 이미지/아이콘은 `images/prototype/`, 폰트는 `fonts/`에 분리합니다. Figma의 Pretendard, 390px 모바일 기준, 16px 좌우 및 24px 섹션 간격을 반영합니다.
+- 실행: VS Code에서 폴더 열기 후 Live Server 또는 `python3 -m http.server 8000` 실행. 별도의 빌드 명령이나 npm 의존성 없이 GitHub Pages에서 실행됩니다.
+- 이 사이트는 포트폴리오용 시연입니다. 카카오톡/문자 발송, 실제 전자서명 인증, 실제 청약 접수는 하지 않습니다. 개인 입력은 현재 브라우저 세션에서만 사용됩니다.
+
+---
+
+## 이전 구현 기록
+
 # LH 청약플러스 · 새 디자인
 
 새 디자인을 저장소 루트에 배포합니다. 기본 주소에서 `index.html`이 바로 열리며, 기존 디자인의 HTML·CSS·JavaScript는 제거했습니다. `lh-redesign/`에는 이전 공유 주소를 새 루트로 연결하는 자동 이동 파일만 있습니다. 원래 디자인은 Git 이전 커밋에서 복구할 수 있습니다.

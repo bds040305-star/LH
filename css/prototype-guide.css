@@ -1,0 +1,15 @@
+:root{font-family:Pretendard,sans-serif;color:#171717;background:#f4f6f8}
+.guide-page{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+.guide-page h1{font-size:32px;font-weight:700;line-height:1.5}
+.guide-page h2{font-size:24px;font-weight:700;margin:24px 0 12px}
+.guide-page p{font-size:15px;line-height:1.5;color:#525252;margin:8px 0 20px}
+.guide-page a{color:#0056b3;text-decoration:underline}
+.guide-page details{background:#fff;border:1px solid #d9dee5;border-radius:20px;padding:16px 20px;margin:12px 0}
+.guide-page summary{font-size:17px;font-weight:700;cursor:pointer}
+.guide-page ul{padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.guide-page li a{display:block;padding:10px 12px;background:#eef5fc;border-radius:10px;font-size:15px;line-height:1.5;text-decoration:none}
+.guide-links{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.guide-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.guide-swatch{padding:16px;border-radius:14px;border:1px solid #d9dee5;font-size:15px;font-weight:500}
+.guide-panel{background:white;border-radius:24px;border:1px solid #d9dee5;padding:24px}
+@media(max-width:500px){.guide-page{padding:24px 16px 48px}.guide-page h1{font-size:24px}.guide-page ul{grid-template-columns:1fr}}
