@@ -142,7 +142,7 @@
   setScale();addEventListener("resize",setScale,{passive:true});
   function toast(msg){toastNode.textContent=msg;toastNode.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastNode.hidden=true},2300);}
   function getTemplate(id){
-    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=20261225-header1",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
+    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=20261225-header2",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
     return cache.get(id);
   }
   function closeModal({restore=true}={}){
@@ -400,6 +400,11 @@
     const a=t.dataset.action||"next",v=t.dataset.value, next=t.dataset.next;
     switch(a){
       case "next":
+        // Original Figma results/maps must not inherit the last search selection.
+        if(["custom-list.html","estate-map.html"].includes(currentRoute())){
+          const originalId={"1108:5902":"figma-suwon","1108:6152":"figma-seoul","1108:6162":"figma-seongnam"}[next];
+          if(originalId)chooseNotice(originalId);
+        }
         if(next){if(overlays[next])showOverlay(next);else {if(next==="1108:5928")data.sent=true;if(next==="1108:5950")data.opened=true;save();go(next,{exact:!["1108:5916","1108:5902"].includes(next),fromTab:false});}}
         break;
       case "tab":

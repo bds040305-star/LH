@@ -176,6 +176,10 @@ class BrowserTests(unittest.TestCase):
         self.page.wait_for_function("document.querySelector('main').innerText.includes('서울 강서구 행복주택')")
         self.click('main [data-next="1108:5916"]','1108:5916')
         self.assertIn('서울 강서구 행복주택',self.page.locator('main').inner_text())
+        # A later original Figma card must not reuse the search result.
+        self.goto('custom-list.html')
+        self.click('main [data-next="1108:5902"]','1108:5902')
+        self.assertIn('수원시 청년 매입임대',self.page.locator('main').inner_text())
 
     def test_08_consultation_chat_and_navigation(self):
         self.goto('index.html')
