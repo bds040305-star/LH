@@ -145,7 +145,7 @@
   setScale();addEventListener("resize",setScale,{passive:true});
   function toast(msg){toastNode.textContent=msg;toastNode.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastNode.hidden=true},2300);}
   function getTemplate(id){
-    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=lh-audit-20261225",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
+    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=lh-audit-20261225b",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
     return cache.get(id);
   }
   function closeModal({restore=true}={}){
@@ -200,7 +200,7 @@
     if(id==="1108:5916")return currentDoc();
     if(id==="1108:5902")return currentDetail();
     if(id==="1108:5888"&&data.applied)return id;
-    if(id==="1108:5888"&&fromTab)return filterIds[data.filters]||id;
+    if(id==="1108:5888")return filterIds[data.filters]||id;
     if(id==="1108:5852")return currentCondition();
     if(id==="1108:6039"&&fromTab)return calendarState();
     if(id==="1108:6064"&&fromTab)return currentMap();
@@ -327,6 +327,8 @@
     if(filterIds.includes(id))renderAppliedList();
     applyNoticeContext(id);
     enhanceAudit(id);
+    for(const img of $$("img[alt]",app)){if(img.alt.includes("Figma 원본 시안"))img.alt="";}
+    for(const node of $$("p",app)){if(node.textContent.trim()==="모집 일정은 디자인용 예시입니다.")node.textContent="모집 일정은 시연용 예시입니다.";}
     setupSignature(id);
   }
   function setupSignature(id){

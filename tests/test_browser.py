@@ -240,3 +240,11 @@ class BrowserTests(unittest.TestCase):
         self.assertIn('서명 요청 중',self.page.locator('[data-name="가족 서명"]').inner_text())
         self.click('[data-action=doc][data-value="통장 사본"]','1140:5524')
         self.assertIn('서명 요청 중',self.page.locator('[data-name="가족 서명"]').inner_text())
+
+    def test_11_home_default_filter_matches_list(self):
+        self.goto('custom-list.html')
+        self.click('[data-action=filter][data-value="수원시"]','1143:879')
+        self.goto('index.html')
+        self.assertEqual(self.page.locator('[data-name="맞춤 공고 요약"] h3').first.inner_text(),'1건')
+        self.click('main [data-next="1108:5888"]','1143:879')
+        self.assertEqual(self.page.locator('main [data-action=open-notice]').count(),1)
