@@ -7,9 +7,10 @@
   const app = document.getElementById("app"), modal = document.getElementById("modal-root"), toastNode = document.getElementById("toast");
   const $ = (s, r = document) => r.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
   const store = "lh-figma-demo-v20261225";
-  const initialState = () => ({region:"",mapRegion:"",rent:"매입임대",household:"청년 1인",income:false,filters:0,docs:7,qual:0,sent:false,opened:false,signed:false,signature:"",channel:"카카오톡",day:22,added:[],deadline:false});
+  const initialState = () => ({region:"",mapRegion:"",applied:null,appliedMask:7,activeNotice:"",noticeProgress:{},rent:"매입임대",household:"청년 1인",income:false,filters:0,docs:7,qual:0,sent:false,opened:false,signed:false,signature:"",channel:"카카오톡",day:22,added:[],deadline:false});
   let data = initialState();
   try { data = {...data,...JSON.parse(sessionStorage.getItem(store)||"{}")}; } catch {}
+  if(data.applied&&typeof data.appliedMask!=="number")data.appliedMask=7;
   function save(){try{sessionStorage.setItem(store,JSON.stringify(data));}catch{}}
   const conditionSet = new Set(["1108:5852",...conditionIds]);
   const docIds = ["1140:3927","1140:4041","1140:4154","1140:4267","1140:4380","1140:4493","1140:4606","1108:5916","1140:4719","1140:4834","1140:4949","1140:5064","1140:5179","1140:5294","1140:5409","1140:5524"];
@@ -17,6 +18,113 @@
   const qualNames = ["청년 연령 기준","무주택·소득·자산 기준"];
   const detailIds = ["1108:5902","1140:1422","1140:1539","1140:1654","1140:1771","1140:1785","1140:1900","1140:2015"];
   const filterNames = ["수원시","매입임대","청년 1인"];
+  const rentOptions=["전세임대","매입임대","분양"], householdOptions=["청년 1인","신혼부부","한부모"];
+  // Figma's three original notices are retained. Missing combinations are
+  // explicitly labelled interface-demo fixtures, not actual LH announcements.
+  const demoNotices=[
+    {id:"figma-suwon",region:"경기도",locality:"경기도 수원시",rent:"매입임대",household:"청년 1인",title:"수원시 청년 매입임대",subtitle:"예비입주자 모집",date:"2026.09.22"},
+    {id:"figma-seoul",region:"서울특별시",locality:"서울 강서구",rent:"행복주택",household:"청년 1인",title:"서울 강서구 행복주택",subtitle:"예비입주자 모집",date:"2026.09.18"},
+    {id:"figma-seongnam",region:"경기도",locality:"경기도 성남시",rent:"매입임대",household:"청년 1인",title:"성남시 매입임대",subtitle:"추가 입주자 모집",date:"2026.09.20",closingSoon:true}
+  ];
+  const householdLabel=h=>h==="청년 1인"?"청년":h;
+  regions.filter(r=>r!=="전국").forEach((region,ri)=>rentOptions.forEach((rent,ti)=>householdOptions.forEach((household,hi)=>{
+    if(demoNotices.some(n=>n.region===region&&n.rent===rent&&n.household===household))return;
+    demoNotices.push({id:"demo-"+ri+"-"+ti+"-"+hi,region,locality:region,rent,household,title:region+" "+householdLabel(household)+" "+rent,subtitle:"모집 안내 (시연 예시)",date:"2026.09.22",example:true});
+  })));
+  const findNotice=id=>demoNotices.find(n=>n.id===id);
+  const selectedNotice=()=>findNotice(data.activeNotice);
+  const noticeKeys=["docs","qual","sent","opened","signed","signature","deadline"];
+  function chooseNotice(id){
+    if(!findNotice(id)||data.activeNotice===id)return;
+    data.noticeProgress||={};
+    if(data.activeNotice)data.noticeProgress[data.activeNotice]=Object.fromEntries(noticeKeys.map(k=>[k,data[k]]));
+    const fresh=initialState(),last=data.noticeProgress[id]||{};
+    noticeKeys.forEach(k=>{data[k]=last[k]??fresh[k]});
+    data.activeNotice=id;save();
+  }
+  function conditionResults(){
+    const a=data.applied;if(!a)return [];
+    const mask=data.appliedMask??7;
+    return demoNotices.filter(n=>(!(mask&1)||a.region==="전국"||n.region===a.region)&&(!(mask&2)||n.rent===a.rent)&&(!(mask&4)||n.household===a.household));
+  }
+  let appliedCardTemplate=null;const appliedOriginalCards=new Map();
+  function renderAppliedList(){
+    if(!data.applied)return;
+    const main=$("main",app);
+    if(!main)return;
+    const originals=$$(':scope > a[data-name^="공고/"]',main);
+    if(!appliedCardTemplate&&originals.length)appliedCardTemplate=originals[0].cloneNode(true);
+    originals.filter(card=>!card.dataset.appliedResult).forEach(card=>{const n=demoNotices.find(n=>card.dataset.name?.includes(n.title));if(n&&!appliedOriginalCards.has(n.id))appliedOriginalCards.set(n.id,card.cloneNode(true))});
+    if(!appliedCardTemplate)return;
+    originals.forEach(n=>n.remove());
+    $$(':scope > [data-applied-result]',main).forEach(n=>n.remove());
+    const result=conditionResults(),a=data.applied;
+    const count=$$("p,h2",main).find(e=>/^지금 확인할 공고/.test(e.textContent.trim()));
+    if(count){count.textContent="지금 확인할 공고 "+result.length+"건";count.setAttribute("aria-live","polite")}
+    const tagLabels=[a.region,a.rent,a.household];
+    $$('[data-action="filter"],[data-action="applied-filter"]',main).forEach((tag,i)=>{
+      tag.dataset.action="applied-filter";tag.dataset.value=String(i);
+      const label=tag.querySelector("span,p");if(label)label.textContent=tagLabels[i];
+      tag.setAttribute("aria-label",tagLabels[i]+" 필터");selectStyle(tag,Boolean(data.appliedMask&(1<<i)));
+    });
+    main.style.minHeight="0";app.firstElementChild.style.setProperty("--frame-height","844px");
+    for(const n of result){
+      const card=(appliedOriginalCards.get(n.id)||appliedCardTemplate).cloneNode(true);
+      card.dataset.appliedResult="true";card.dataset.action="open-notice";card.dataset.value=n.id;
+      card.removeAttribute("data-next");card.removeAttribute("data-node-id");card.dataset.name="공고/"+n.title;
+      card.setAttribute("href","notice-detail.html?notice="+encodeURIComponent(n.id));
+      // The Figma card has a badge, category, two title lines, and deadline.
+      const ps=card.querySelectorAll("p");
+      if(ps.length>=5){
+        ps[1].textContent=householdLabel(n.household)+" "+n.rent;
+        ps[2].textContent=n.title;ps[3].textContent=n.subtitle;
+        ps[4].textContent="접수 마감  "+n.date;
+      }
+      if(n.example){const caption=document.createElement("p");caption.className="applied-notice-example";caption.textContent="포트폴리오 시연용 예시";card.append(caption)}
+      main.append(card);
+    }
+    if(!result.length){
+      const empty=document.createElement("section");empty.className="applied-no-results";empty.dataset.appliedResult="true";empty.setAttribute("aria-live","polite");
+      const h=document.createElement("h2");h.textContent="조건에 맞는 공고가 없어요";
+      const p=document.createElement("p");p.textContent="지역이나 임대 유형, 세대 구성을 변경해 보세요.";
+      const btn=document.createElement("button");btn.type="button";btn.dataset.action="edit-conditions";btn.textContent="조건 변경";
+      empty.append(h,p,btn);main.append(empty);
+    }
+  }
+  function updateIncome(){
+    const toggle=$('[data-action="income-toggle"]',app);
+    if(toggle){toggle.setAttribute("aria-checked",String(data.income));toggle.removeAttribute("aria-pressed")}
+    const count=Number(Boolean(data.region))+Number(Boolean(data.rent))+Number(Boolean(data.household))+Number(data.income);
+    const label=$$("p",app).find(e=>/^\d \/ 4 준비 완료$/.test(e.textContent.trim()));
+    if(label){
+      label.textContent=count+" / 4 준비 완료";
+      label.setAttribute("aria-live","polite");
+      const track=label.parentElement.querySelector('[data-name="Track"]');
+      if(track?.firstElementChild)track.firstElementChild.style.width=(count/4*100)+"%";
+      if(track){track.setAttribute("role","progressbar");track.setAttribute("aria-label","조건 설정 진행률");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","4");track.setAttribute("aria-valuenow",String(count))}
+    }
+  }
+  function applyNoticeContext(id){
+    const n=selectedNotice();
+    if(!n||!data.applied)return;
+    const route=routeFor(id);
+    if(!["notice-detail.html","document-checklist.html","document-signed.html","signature-status.html","remaining-documents.html","schedule.html","schedule-add.html","schedule-saved.html","application-status.html","submitted-documents.html","mypage.html"].includes(route))return;
+    const main=$("main",app);if(!main)return;
+    const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    const edits=[];let text;
+    while(text=walker.nextNode()){
+      let v=text.nodeValue;
+      v=v.replace(/청년 매입임대 · 경기도 수원시/g,householdLabel(n.household)+" "+n.rent+" · "+n.locality)
+         .replace(/수원시 청년 매입임대/g,n.title);
+      if(route==="notice-detail.html"){
+        v=v.replace(/예비입주자 모집/g,n.subtitle)
+           .replace(/2026\.09\.01 — 09\.22/g,"2026.09.01 — "+n.date.slice(5));
+        if(n.household!=="청년 1인")v=v.replace(/청년 연령 기준/g,"세대 구성 기준").replace(/해당 공고의 연령 요건 확인/g,"해당 공고의 세대 구성 요건 확인");
+      }
+      if(v!==text.nodeValue)edits.push([text,v]);
+    }
+    edits.forEach(([node,v])=>{node.nodeValue=v});
+  }
   const filterIds = ["1108:5888","1143:879","1143:977","1143:1075","1143:1173","1143:1271","1143:1369","1143:1467"];
   const dayIds = ["1146:1201","1146:3872","1108:6039","1146:4017","1146:4128","1146:4239","1146:4350"];
   const addIds = ["1146:2897","1146:3036","1146:3175","1146:3314","1146:3453","1146:3592","1146:3731"];
@@ -34,7 +142,7 @@
   setScale();addEventListener("resize",setScale,{passive:true});
   function toast(msg){toastNode.textContent=msg;toastNode.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastNode.hidden=true},2300);}
   function getTemplate(id){
-    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=20261225",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
+    if(!cache.has(id))cache.set(id,fetch("prototype/screens/"+id.replace(":","-")+".html?v=20261225-conditions2",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("화면을 불러오지 못했습니다.");return r.text()}).catch(e=>{cache.delete(id);throw e}));
     return cache.get(id);
   }
   function closeModal({restore=true}={}){
@@ -45,6 +153,7 @@
   }
   function updateURL(id,replace=false){
     const target=new URL(urlFor(id),location.href);
+    if(routeFor(id)==="notice-detail.html"&&selectedNotice()&&data.applied)target.searchParams.set("notice",data.activeNotice);
     if(location.pathname===target.pathname&&location.search===target.search)return;
     if(!replace)depth++;history[replace?"replaceState":"pushState"]({lh:id,depth},"",target);
     document.title="LH 청약플러스 · "+titleFor(id);
@@ -86,8 +195,9 @@
   function resolve(id,fromTab=false){
     if(id==="1108:5916")return currentDoc();
     if(id==="1108:5902")return currentDetail();
+    if(id==="1108:5888"&&data.applied)return id;
     if(id==="1108:5888"&&fromTab)return filterIds[data.filters]||id;
-    if(id==="1108:5852"&&fromTab)return currentCondition();
+    if(id==="1108:5852")return currentCondition();
     if(id==="1108:6039"&&fromTab)return calendarState();
     if(id==="1108:6064"&&fromTab)return currentMap();
     return id;
@@ -150,7 +260,7 @@
   function enhance(id){
     if(conditionSet.has(id)){
       $$("[data-action=condition-choice]",app).forEach(e=>selectStyle(e,[data.rent,data.household].includes(e.dataset.value)));
-      const toggle=$("[data-action=income-toggle]",app);if(toggle)toggle.setAttribute("aria-pressed",String(data.income));
+      updateIncome();
     }
     if(["1108:5928","1108:6008","1140:5703"].includes(id)){
       $$("[data-action=doc]",app).forEach(e=>{
@@ -168,6 +278,8 @@
     if(data.signature){
       $$("[data-signature-preview]",app).forEach(i=>{i.src=data.signature;i.style.objectFit="contain";i.alt="시연에서 입력한 서명";});
     }
+    if(filterIds.includes(id))renderAppliedList();
+    applyNoticeContext(id);
     setupSignature(id);
   }
   function setupSignature(id){
@@ -224,7 +336,15 @@
       case "condition-choice":
         if(["전세임대","매입임대","분양"].includes(v))data.rent=v;else data.household=v;
         save();enhance(mainState());break;
-      case "income-toggle":data.income=!data.income;save();t.setAttribute("aria-pressed",String(data.income));toast(data.income?"자동 확인을 선택했어요.":"자동 확인을 해제했어요.");break;
+      case "income-toggle":data.income=!data.income;save();updateIncome();break;
+      case "apply-conditions":
+        data.applied={region:data.region||"전국",rent:data.rent,household:data.household,income:data.income};
+        data.appliedMask=7;data.filters=0;save();render("1108:5888");break;
+      case "edit-conditions":render(currentCondition());break;
+      case "applied-filter":
+        data.appliedMask^=1<<Number(v);save();renderAppliedList();break;
+      case "open-notice":
+        chooseNotice(v);render(currentDetail());break;
       case "reset":data.region="";data.rent="매입임대";data.household="청년 1인";data.income=false;save();render("1108:5852",{keepScroll:true});break;
       case "filter":data.filters^=1<<filterNames.indexOf(v);save();render(filterIds[data.filters],{keepScroll:true,focus:false});break;
       case "map-filter":
@@ -263,8 +383,11 @@
   });
   function fromLocation(){
     const p=new URLSearchParams(location.search),id=p.get("state")?.replace("-",":");
+    if(p.has("notice")&&findNotice(p.get("notice"))){chooseNotice(p.get("notice"));if(!data.applied){const n=selectedNotice();data.applied={region:n.region,rent:n.rent,household:n.household,income:false};data.appliedMask=7;save();}}
     if(valid(id))return id;
     const f=location.pathname.split("/").at(-1)||"index.html";
+    if(f==="custom-conditions.html"&&data.region)return currentCondition();
+    if(f==="notice-detail.html"&&p.has("notice")&&selectedNotice())return currentDetail();
     if(f==="notice-detail.html"&&p.has("id"))return ["1108:5902","1108:6152","1108:6162"][Number(p.get("id"))]||"1108:5902";
     if(f==="region-select.html"&&p.get("from")==="map")return "1140:3198";
     return canonical[f]||document.body.dataset.initialScreen||"1108:5829";

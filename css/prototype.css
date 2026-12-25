@@ -401,3 +401,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{ou
 .prototype-screen[data-screen="1108:6111"] .prototype-nav{position:absolute!important;top:auto!important;bottom:0!important}
 .prototype-screen[data-screen="1108:6111"]{min-height:max(100vh,922px)}
 .prototype-nav{flex-shrink:0}
+
+/* One native switch target covers the entire Figma control, including its thumb. */
+.income-switch{display:flex;align-items:center;justify-content:space-between;gap:16px;width:358px;max-width:100%;min-height:42px;flex-shrink:0;padding:8px 14px;border:1px solid #dadada;border-radius:10px;background:#fff;color:#525252;font-size:15px;font-weight:400;line-height:1.5;text-align:left}
+.income-switch-track{display:block;position:relative;width:40px;height:19px;border-radius:999px;background:#e4e7ec;flex-shrink:0;transition:background .2s ease}
+.income-switch-thumb{display:block;position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:white;transition:transform .2s ease}
+.income-switch[aria-checked="true"] .income-switch-track{background:#0056b3}
+.income-switch[aria-checked="true"] .income-switch-thumb{transform:translateX(21px)}
+.income-switch:focus-visible{outline-offset:3px}
+.applied-notice-example{font-size:13px;line-height:1.5;color:#737373}
+.applied-no-results{width:100%;padding:24px 16px;border:1px solid #d9dee5;border-radius:24px;background:#fff;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.applied-no-results h2{font-size:19px;font-weight:700;line-height:1.5}
+.applied-no-results p{font-size:15px;color:#525252;line-height:1.5}
+.applied-no-results button{width:100%;min-height:48px;color:#fff;background:#0056b3;border-radius:12px;font-size:17px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.income-switch-track,.income-switch-thumb{transition:none}}
